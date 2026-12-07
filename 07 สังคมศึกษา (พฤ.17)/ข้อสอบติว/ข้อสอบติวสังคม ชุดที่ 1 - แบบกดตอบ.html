@@ -304,9 +304,12 @@ const EXAM = {
           } else if (s.num) {
             f = el("input", "num"); f.type = "text"; f.inputMode = "numeric"; f.autocomplete = "off";
           } else {
+            // shared word bank: show at most 4 choices per blank (the answer + 3 others), new mix each time
+            const pool = it.bank || s.bank, ans = it.a[k];
+            const pick = pool.length > 4 ? shuffle([ans, ...shuffle(pool.filter(b => b !== ans)).slice(0, 3)]) : pool;
             f = el("select");
             f.append(new Option("— เลือก —", ""));
-            (it.bank || s.bank).forEach(b => f.append(new Option(b, b)));
+            pick.forEach(b => f.append(new Option(b, b)));
           }
           slot.replaceWith(f); rec.fields.push(f);
         });

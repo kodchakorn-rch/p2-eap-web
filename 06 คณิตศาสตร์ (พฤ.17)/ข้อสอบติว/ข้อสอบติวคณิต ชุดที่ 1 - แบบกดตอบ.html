@@ -58,6 +58,13 @@
   .cal th, .cal td { border:1px solid #c9c2b6; padding:4px 8px; text-align:center; min-width:38px; }
   .cal caption { font-weight:700; padding:4px; }
   .cal .sun { color:#d63b3b; }
+  .say { font:inherit; font-size:17px; font-weight:600; border:2px solid #f0a020; background:#fff6e0; color:#8a5300; border-radius:999px; padding:4px 14px; min-height:40px; cursor:pointer; margin:0 6px 0 0; }
+  .say.on { background:#f0a020; color:#fff; }
+  .psay { font-size:15px; border:1.5px solid #888; border-radius:999px; padding:0 10px; margin-right:6px; }
+  .emo { font-size:34px; line-height:1; vertical-align:middle; }
+  .map { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; text-align:center; font-weight:600; }
+  .map div { border:2px solid #c9c2b6; border-radius:10px; padding:8px 4px; background:#fff; }
+  .map .hall { grid-column:1/-1; border:0; background:#f1ece2; color:#8a7f6e; font-weight:400; padding:4px; }
   /* printable mode */
   body.print { background:#fff; }
   body.print .sec { border:0; border-radius:0; padding:0; margin:18px 0; }
@@ -251,7 +258,24 @@ const EXAM = {
     s += `<line x1="${c}" y1="${c}" x2="${hx}" y2="${hy}" stroke="#2f5fc4" stroke-width="4" stroke-linecap="round"/><circle cx="${c}" cy="${c}" r="3" fill="#333"/></svg>`;
     return s;
   }
-  const tok = t => String(t).replace(/\[\[clock:(\d+):(\d+)\]\]/g, (_, h, m) => clock(+h, +m));
+  // [[say:English text]] becomes a 🔊 button that reads the text aloud (listening practice).
+  // In the printable copy it shows a mark for the parent to read the script from the answer key.
+  const sayBtn = t => PRINT ? `<span class="psay">🔊 แม่อ่านให้ฟัง</span>`
+    : `<button type="button" class="say" data-say="${t.replace(/"/g, "&quot;")}">🔊 ฟัง</button>`;
+  const tok = t => String(t).replace(/\[\[clock:(\d+):(\d+)\]\]/g, (_, h, m) => clock(+h, +m)).replace(/\[\[say:(.+?)\]\]/g, (_, s) => sayBtn(s));
+  let voice = null;
+  const pickVoice = () => { const vs = speechSynthesis.getVoices(); voice = vs.find(v => /^en[-_]US/i.test(v.lang) && /samantha|google|aria|jenny|zira/i.test(v.name)) || vs.find(v => /^en[-_]US/i.test(v.lang)) || vs.find(v => /^en/i.test(v.lang)) || null; };
+  if ("speechSynthesis" in window) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
+  document.addEventListener("click", e => {
+    const b = e.target.closest(".say"); if (!b) return;
+    e.preventDefault(); e.stopPropagation();
+    if (!("speechSynthesis" in window)) { alert("เครื่องนี้อ่านออกเสียงไม่ได้ ให้คุณแม่อ่านให้ฟังนะ"); return; }
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(b.dataset.say); u.lang = "en-US"; u.rate = 0.8; if (voice) u.voice = voice;
+    document.querySelectorAll(".say.on").forEach(x => x.classList.remove("on")); b.classList.add("on");
+    u.onend = u.onerror = () => b.classList.remove("on");
+    speechSynthesis.speak(u);
+  }, true);
   const S = EXAM.sections.map(s => ({ s, max: s.items.reduce((n, it) => n + (Array.isArray(it.a) ? it.a.length : 1), 0), checked: false, score: 0, node: null, recs: [] }));
 
   const TOTAL = S.reduce((n, x) => n + x.max, 0);

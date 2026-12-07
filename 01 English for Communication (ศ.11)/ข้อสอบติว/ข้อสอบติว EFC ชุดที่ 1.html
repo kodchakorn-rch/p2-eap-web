@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ข้อสอบติว</title>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#fff8ee; --card:#ffffff; --ink:#1d2433; --muted:#6b7280; --line:#e7e0d4; --acc:#3b6fd8; --sel:#e6eeff;
+          --ok:#1f8a5b; --okbg:#e2f6eb; --no:#d63b3b; --nobg:#fde8e8; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:"Sarabun",Tahoma,sans-serif; font-size:19px; line-height:1.55; }
+  .wrap { max-width:820px; margin:0 auto; padding:16px 16px 24px; }
+  h1 { font-size:26px; text-align:center; margin:8px 0 2px; }
+  .sub { text-align:center; color:var(--muted); margin:0 0 6px; }
+  .how { text-align:center; font-size:16px; color:var(--muted); margin:0 0 12px; }
+  .sec { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:16px; margin:14px 0; }
+  .sec h2 { display:flex; justify-content:space-between; align-items:center; gap:10px; margin:0 0 4px; font-size:21px; }
+  .badge { font-size:16px; font-weight:600; border-radius:999px; padding:2px 12px; background:var(--bg); border:1px solid var(--line); white-space:nowrap; }
+  .badge.done { background:var(--okbg); color:var(--ok); border-color:transparent; }
+  .badge.mid { background:#fff1db; color:#b45309; border-color:transparent; }
+  .dir { color:var(--muted); margin:0 0 10px; font-size:17px; }
+  .pre { margin:0 0 10px; }
+  .story { border:2px dashed var(--line); border-radius:12px; padding:10px 14px; text-indent:2em; }
+  .pre table { border-collapse:collapse; width:100%; }
+  .pre th, .pre td { border:1px solid #c9c2b6; padding:6px 8px; text-align:center; }
+  .pre th { background:#f6f2ea; }
+  .pre td.l { text-align:left; }
+  .it { padding:10px 0; border-top:1px solid var(--line); }
+  .it:first-of-type { border-top:0; }
+  .q { margin-bottom:6px; }
+  .inline { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:6px 12px; }
+  .inline .q { margin:0; }
+  .opts { display:flex; flex-wrap:wrap; gap:8px; }
+  .opt { font:inherit; font-size:17px; border:2px solid var(--line); background:#fff; border-radius:12px; padding:6px 14px; min-height:44px; cursor:pointer; color:inherit; text-align:left; }
+  .opt:hover:not(:disabled) { border-color:var(--acc); }
+  .opt.sel { border-color:var(--acc); background:var(--sel); font-weight:600; }
+  .opt.right { border-color:var(--ok); background:var(--okbg); font-weight:600; }
+  .opt.wrong { border-color:var(--no); background:var(--nobg); text-decoration:line-through; }
+  .opt:disabled { cursor:default; }
+  select, input.num { font:inherit; font-size:17px; border:2px solid var(--line); border-radius:10px; padding:4px 8px; background:#fff; color:inherit; max-width:100%; margin:2px 0; }
+  input.num { width:84px; text-align:center; }
+  select.right, input.right { border-color:var(--ok); background:var(--okbg); }
+  select.wrong, input.wrong { border-color:var(--no); background:var(--nobg); }
+  .fb { font-size:16px; margin-top:6px; }
+  .fb.ok { color:var(--ok); }
+  .fb.no { color:var(--no); }
+  .fb .e { color:var(--muted); display:block; }
+  .acts { display:flex; gap:10px; margin-top:12px; flex-wrap:wrap; }
+  .btn { font:inherit; font-size:17px; font-weight:600; border-radius:12px; padding:8px 18px; cursor:pointer; border:2px solid var(--acc); background:var(--acc); color:#fff; }
+  .btn.ghost { background:#fff; color:var(--acc); }
+  .total { position:sticky; bottom:0; background:var(--card); border-top:1px solid var(--line); padding:10px 16px; box-shadow:0 -4px 16px rgba(0,0,0,.06); }
+  .total .in { max-width:820px; margin:0 auto; display:flex; gap:10px; align-items:center; justify-content:space-between; flex-wrap:wrap; }
+  .big { font-size:20px; font-weight:700; }
+  .msg { text-align:center; font-size:24px; font-weight:700; margin:18px 0 6px; }
+  .clk { display:inline-block; vertical-align:middle; margin:2px 6px; }
+  .cal { border-collapse:collapse; margin:0 auto; }
+  .cal th, .cal td { border:1px solid #c9c2b6; padding:4px 8px; text-align:center; min-width:38px; }
+  .cal caption { font-weight:700; padding:4px; }
+  .cal .sun { color:#d63b3b; }
+  .say { font:inherit; font-size:17px; font-weight:600; border:2px solid #f0a020; background:#fff6e0; color:#8a5300; border-radius:999px; padding:4px 14px; min-height:40px; cursor:pointer; margin:0 6px 0 0; }
+  .say.on { background:#f0a020; color:#fff; }
+  .psay { font-size:15px; border:1.5px solid #888; border-radius:999px; padding:0 10px; margin-right:6px; }
+  .emo { font-size:34px; line-height:1; vertical-align:middle; }
+  .map { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; text-align:center; font-weight:600; }
+  .map div { border:2px solid #c9c2b6; border-radius:10px; padding:8px 4px; background:#fff; }
+  .map .hall { grid-column:1/-1; border:0; background:#f1ece2; color:#8a7f6e; font-weight:400; padding:4px; }
+  /* printable mode */
+  body.print { background:#fff; }
+  body.print .sec { border:0; border-radius:0; padding:0; margin:18px 0; }
+  body.print .sec h2 { background:#eef3ff; border-left:6px solid #3b6fd8; padding:4px 10px; }
+  body.print .badge { background:none; border:0; }
+  body.print .dir { color:#111; font-weight:600; }
+  body.print .it { border-top:0; padding:6px 0; break-inside:avoid; }
+  .info { display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; border-bottom:2px dashed #555; padding-bottom:10px; margin:8px 0 6px; }
+  .pblank { display:inline-block; min-width:60px; border-bottom:1.5px dotted #333; margin:0 4px; height:1.2em; vertical-align:bottom; }
+  .pblank.wide { min-width:150px; }
+  .popt { margin-right:22px; }
+  .pbank { display:flex; flex-wrap:wrap; gap:10px; border:2px solid #444; border-radius:10px; padding:8px; margin-bottom:8px; justify-content:center; }
+  .pbank span { border:1.5px solid #888; border-radius:8px; padding:2px 12px; }
+  .score { text-align:right; font-weight:600; margin-top:18px; }
+  @page { size:A4; margin:14mm; }
+  @media print { .acts, .total { display:none; } body { font-size:18px; } .wrap { padding:0; } }
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<div class="total"><div class="in">
+  <span class="big" id="tot"></span>
+  <span class="acts" style="margin:0">
+    <button class="btn" id="checkAll">ตรวจทุกตอน</button>
+    <button class="btn ghost" id="resetAll">เริ่มใหม่ทั้งหมด</button>
+  </span>
+</div></div>
+<script>
+const EXAM_PRINT = true;
+const EXAM = {
+  "title": "ข้อสอบติว English for Communication ชุดที่ 1",
+  "sub": "ป.2 EAP · กลางภาค 2/2569 · Unit 7 Let's Go Shopping! · Unit 8 Weekends Are Fun · Unit 9 We Won!",
+  "print": true,
+  "sections": [
+    {
+      "title": "Part 1 Vocabulary (คำศัพท์)",
+      "dir": "Look and choose the correct word. ดูภาพแล้วเลือกคำที่ถูกต้อง",
+      "items": [
+        { "q": "1. <span class=\"emo\">👟</span> You buy shoes at the ...", "o": ["shoe store", "bookstore", "bakery"], "a": 0 },
+        { "q": "2. <span class=\"emo\">📚</span> You buy books at the ...", "o": ["food court", "bookstore", "toy store"], "a": 1 },
+        { "q": "3. <span class=\"emo\">👗👕</span> You buy clothes at the ...", "o": ["clothing store", "shoe store", "computer store"], "a": 0 },
+        { "q": "4. <span class=\"emo\">🍔🍟</span> You eat lunch at the ...", "o": ["bookstore", "clothing store", "food court"], "a": 2 },
+        { "q": "5. <span class=\"emo\">🍞🥐</span> You buy bread at the ...", "o": ["bakery", "pharmacy", "toy store"], "a": 0 },
+        { "q": "6. <span class=\"emo\">💵</span>", "o": ["money", "mall", "store"], "a": 0 },
+        { "q": "7. <span class=\"emo\">🎣</span>", "o": ["skiing", "fishing", "hiking"], "a": 1 },
+        { "q": "8. <span class=\"emo\">⛷️</span>", "o": ["hiking", "swimming", "skiing"], "a": 2 },
+        { "q": "9. <span class=\"emo\">🥾⛰️</span>", "o": ["hiking", "fishing", "shopping"], "a": 0 },
+        { "q": "10. <span class=\"emo\">🚲</span>", "o": ["river", "bicycle", "mountain"], "a": 1 },
+        { "q": "11. <span class=\"emo\">🏀</span>", "o": ["soccer", "tennis", "basketball"], "a": 2 },
+        { "q": "12. <span class=\"emo\">🏆🎉</span> Our team got the most points. We ...", "o": ["win", "lose", "tired"], "a": 0, "e": "win = ชนะ · lose = แพ้" },
+        { "q": "13. <span class=\"emo\">😓</span> I played for two hours. I am very ...", "o": ["happy", "tired", "money"], "a": 1, "e": "tired = เหนื่อย" },
+        { "q": "14. <span class=\"emo\">⚽🥅</span> He kicked the ball in. He ... a goal!", "o": ["scored", "bought", "went"], "a": 0, "e": "score a goal = ยิงประตูได้" }
+      ]
+    },
+    {
+      "title": "Part 2 Listen and choose (ฟังแล้วเลือก)",
+      "dir": "กดปุ่ม 🔊 ฟัง แล้วเลือกคำตอบ (กดฟังซ้ำได้)",
+      "pdir": "ฟังคุณแม่อ่านประโยค (อยู่ในเฉลย) แล้วเลือกคำตอบ",
+      "items": [
+        { "q": "1. [[say:I want new shoes.]] What does she want?", "o": ["<span class=\"emo\">👟</span> shoes", "<span class=\"emo\">👓</span> glasses", "<span class=\"emo\">🧢</span> a hat"], "a": 0 },
+        { "q": "2. [[say:I have no money to go shopping at the mall.]] What does he not have?", "o": ["clothes", "money", "shoes"], "a": 1 },
+        { "q": "3. [[say:Last weekend, I went fishing in the river.]] What did he do?", "o": ["<span class=\"emo\">🎣</span> fishing", "<span class=\"emo\">⛷️</span> skiing", "<span class=\"emo\">🚲</span> riding a bicycle"], "a": 0 },
+        { "q": "4. [[say:We went skiing in the mountains. It was cold but fun.]] Where did they go?", "o": ["the river", "the mall", "the mountains"], "a": 2 },
+        { "q": "5. [[say:We lost our basketball game yesterday.]] Did they win?", "o": ["Yes, they won.", "No, they lost."], "a": 1 },
+        { "q": "6. [[say:I scored two goals in my soccer game.]] How many goals?", "o": ["one", "two", "three"], "a": 1 },
+        { "q": "7. [[say:How much are these shoes? They are twenty-five dollars.]] How much are the shoes?", "o": ["$15", "$25", "$40"], "a": 1 },
+        { "q": "8. [[say:I went to my friend's house for lunch.]] Where did she go?", "o": ["her friend's house", "the food court", "the bakery"], "a": 0 }
+      ]
+    },
+    {
+      "title": "Part 3 Choose the best response (เลือกคำตอบที่เหมาะสม)",
+      "dir": "Read the question. Choose the best answer. อ่านคำถาม แล้วเลือกคำตอบที่เข้ากัน",
+      "items": [
+        { "q": "1. Where do you want to go first?", "o": ["Let's start in the bookstore.", "They are $25.", "Yes, I did."], "a": 0 },
+        { "q": "2. Where is the shoe store?", "o": ["I need some shoes.", "It's between the clothing store and the bookstore.", "It was fun."], "a": 1 },
+        { "q": "3. How much are these shoes?", "o": ["It's next to the library.", "I bought a new bicycle.", "They are $25."], "a": 2 },
+        { "q": "4. How was your weekend?", "o": ["It was fun but very busy.", "It's across from the bakery.", "I play soccer."], "a": 0 },
+        { "q": "5. What did you do last weekend?", "o": ["We are fishing.", "We went hiking in the mountains.", "Let's go to the mall."], "a": 1 },
+        { "q": "6. Did you have fun last weekend?", "o": ["Yes, I do.", "Yes, I did.", "Yes, it is."], "a": 1, "e": "ถามด้วย Did ตอบด้วย did" },
+        { "q": "7. Did you score any goals?", "o": ["Yes, I scored two.", "I like basketball.", "It is $15."], "a": 0 },
+        { "q": "8. Did your team win the game?", "o": ["I went to the river.", "No, we lost, but we all played well.", "It is next to the shoe store."], "a": 1 },
+        { "q": "9. How often do you go skiing?", "o": ["I go almost every Saturday.", "I went skiing.", "It was cold."], "a": 0, "e": "How often = บ่อยแค่ไหน" },
+        { "q": "10. Excuse me. Where is the bookstore?", "o": ["It's across from the bakery.", "I like books.", "No, thank you."], "a": 0 }
+      ]
+    },
+    {
+      "title": "Part 4 Fill in the blanks (เติมคำ)",
+      "dir": "Choose the word for each blank. เลือกคำเติมในช่องว่าง",
+      "bank": ["went", "bought", "buy", "won", "lost", "goals", "well", "fun", "last weekend", "next to"],
+      "items": [
+        { "q": "1. A: I went to the mall {} . B: Did you {} anything?", "a": ["last weekend", "buy"] },
+        { "q": "2. A: Yes. I {} a new bicycle.", "a": ["bought"], "e": "buy → bought (ซื้อ)" },
+        { "q": "3. We {} our soccer game! We are so happy!", "a": ["won"], "e": "win → won (ชนะ)" },
+        { "q": "4. A: Did you score any {} ? B: No, but I played {} .", "a": ["goals", "well"] },
+        { "q": "5. We {} our game. We are sad. 😢", "a": ["lost"], "e": "lose → lost (แพ้)" },
+        { "q": "6. I {} to the river. I went fishing. It was {} !", "a": ["went", "fun"], "e": "go → went (ไป)" },
+        { "q": "7. The shoe store is {} the library.", "a": ["next to"] }
+      ]
+    },
+    {
+      "title": "Part 5 Look at the mall map (ดูแผนที่ห้าง)",
+      "dir": "Look at the map. Choose the answer. ดูแผนที่แล้วตอบคำถาม",
+      "pre": "<div class=\"map\"><div>📚 Bookstore</div><div>👟 Shoe Store</div><div>👗 Clothing Store</div><div class=\"hall\">— walkway (ทางเดิน) —</div><div>🍞 Bakery</div><div>🍔 Food Court</div><div>🧸 Toy Store</div></div><p style=\"font-size:16px;color:#6b7280;margin:6px 0 0\">next to = ข้าง ๆ · between = ระหว่าง · across from = ตรงข้าม</p>",
+      "items": [
+        { "q": "1. The shoe store is ______ the bookstore and the clothing store.", "o": ["between", "across from", "next to"], "a": 0 },
+        { "q": "2. The food court is across from the ______.", "o": ["bookstore", "shoe store", "toy store"], "a": 1, "e": "Food Court อยู่ตรงข้ามกับ Shoe Store (คนละฝั่งทางเดิน)" },
+        { "q": "3. The bakery is next to the ______.", "o": ["food court", "clothing store", "shoe store"], "a": 0 },
+        { "q": "4. Where can you buy bread?", "o": ["At the bookstore.", "At the bakery.", "At the toy store."], "a": 1 },
+        { "q": "5. The toy store is across from the ______.", "o": ["bakery", "bookstore", "clothing store"], "a": 2 },
+        { "q": "6. Excuse me. Where is the bookstore?", "o": ["It's across from the bakery.", "It's between the bakery and the toy store.", "It's next to the clothing store."], "a": 0 }
+      ]
+    },
+    {
+      "title": "Part 6 Past tense (เมื่อวาน / สุดสัปดาห์ที่แล้ว)",
+      "dir": "Choose the correct word. เรื่องที่ผ่านไปแล้ว ใช้คำกริยาช่อง 2",
+      "items": [
+        { "q": "1. Last weekend, I ______ hiking with my dad.", "o": ["go", "went", "going"], "a": 1, "e": "go → went" },
+        { "q": "2. Yesterday, my mom ______ a new hat.", "o": ["bought", "buy", "buys"], "a": 0, "e": "buy → bought" },
+        { "q": "3. Our team ______ the game yesterday. We are happy!", "o": ["win", "won", "lose"], "a": 1, "e": "win → won" },
+        { "q": "4. What ______ you do last weekend?", "o": ["do", "does", "did"], "a": 2 },
+        { "q": "5. They ______ the game. They are sad.", "o": ["lost", "won", "lose"], "a": 0, "e": "lose → lost" },
+        { "q": "6. I ______ fun at the park on Saturday.", "o": ["have", "had", "has"], "a": 1, "e": "have → had" }
+      ]
+    },
+    {
+      "title": "Part 7 Listen: True or False (ฟังแล้วตอบ ถูก/ผิด)",
+      "dir": "กด 🔊 ฟังเรื่อง แล้วตอบว่า True (ถูก) หรือ False (ผิด)",
+      "pdir": "ฟังคุณแม่อ่านเรื่อง (อยู่ในเฉลย) แล้วตอบว่า True (ถูก) หรือ False (ผิด)",
+      "pre": "[[say:Hi, I'm Ben. Last Saturday, I went to the mall with my mom. I needed new shoes. The shoe store is next to the bookstore. I bought blue shoes. On Sunday, I played soccer with my team. I scored two goals. We won the game! I was very tired, but it was a great weekend.]] เรื่องของ Ben",
+      "opts": ["True ✔", "False ✘"],
+      "items": [
+        { "q": "1. Ben went to the mall with his mom.", "a": 0 },
+        { "q": "2. Ben needed a new hat.", "a": 1, "e": "He needed new shoes." },
+        { "q": "3. The shoe store is next to the bookstore.", "a": 0 },
+        { "q": "4. Ben played basketball on Sunday.", "a": 1, "e": "He played soccer." },
+        { "q": "5. Ben's team won the game.", "a": 0 },
+        { "q": "6. Ben did not have a good weekend.", "a": 1, "e": "It was a great weekend." }
+      ]
+    },
+    {
+      "title": "Part 8 Reading (อ่านเรื่องแล้วตอบ)",
+      "dir": "Read the story. Choose the answer. อ่านเรื่องแล้วเลือกคำตอบ",
+      "pre": "<div class=\"story\">Lily had a fun weekend. On Saturday, she went hiking in the mountains with her family. They saw many plants and animals. On Sunday, Lily stayed at home. She made tomato soup with her grandma. It was tasty! Lily was tired, but she was happy.</div>",
+      "items": [
+        { "q": "1. Did Lily have a fun weekend?", "o": ["Yes, she did.", "No, she didn't."], "a": 0 },
+        { "q": "2. What did Lily do on Saturday?", "o": ["She went fishing.", "She went hiking.", "She went skiing."], "a": 1 },
+        { "q": "3. Where did she go hiking?", "o": ["in the mountains", "at the mall", "at the river"], "a": 0 },
+        { "q": "4. When did Lily stay at home?", "o": ["Saturday", "Sunday", "Saturday and Sunday"], "a": 1 },
+        { "q": "5. How was the soup?", "o": ["Bad", "Cold", "Tasty"], "a": 2, "e": "tasty = อร่อย" }
+      ]
+    },
+    {
+      "title": "Part 9 Discover (เติมคำในเรื่อง)",
+      "dir": "Choose the word for each blank. เลือกคำเติมในเรื่อง (มาจากหน้า Discover ในหนังสือ)",
+      "bank": ["market", "bigger", "malls", "easier", "nature", "camp", "enjoy", "win", "team", "lose", "best"],
+      "fixed": true,
+      "items": [
+        { "q": "1. How Shopping Has Changed: In the past, people went to the {} . With time, stores got {} and bigger. Then {} appeared. Malls make shopping {} .", "a": ["market", "bigger", "malls", "easier"] },
+        { "q": "2. Hiking: A hike is a very long walk in {} . You can hike for one day, or you can {} there. If you like nature, you'll {} hiking.", "a": ["nature", "camp", "enjoy"] },
+        { "q": "3. Winning and Losing: It feels great to {} ! There is always a {} that loses. You feel sad when you {} . Be a good player and always do your {} .", "a": ["win", "team", "lose", "best"] }
+      ]
+    }
+  ]
+};
+</script>
+<script>
+(function () {
+  const app = document.getElementById("app");
+  document.title = EXAM.title;
+  const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
+  const norm = v => String(v).replace(/[๐-๙]/g, d => "๐๑๒๓๔๕๖๗๘๙".indexOf(d)).replace(/\s+/g, "").toLowerCase();
+  const PRINT = typeof EXAM_PRINT !== "undefined";
+  if (PRINT) document.body.classList.add("print");
+
+  // [[clock:H:MM]] in any text becomes a drawn analog clock (short blue hour hand, long red minute hand)
+  function clock(h, m) {
+    const R = 50, c = 56, pt = (deg, r) => [c + r * Math.sin(deg * Math.PI / 180), c - r * Math.cos(deg * Math.PI / 180)];
+    let s = `<svg class="clk" viewBox="0 0 112 112" width="104" height="104"><circle cx="${c}" cy="${c}" r="${R}" fill="#fff" stroke="#888" stroke-width="3"/>`;
+    for (let k = 0; k < 60; k++) { const [x1, y1] = pt(k * 6, R - 2), [x2, y2] = pt(k * 6, k % 5 ? R - 5 : R - 8); s += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#999" stroke-width="${k % 5 ? 1 : 2}"/>`; }
+    for (let n = 1; n <= 12; n++) { const [x, y] = pt(n * 30, R - 16); s += `<text x="${x}" y="${y + 4}" font-size="11" text-anchor="middle" fill="#333">${n}</text>`; }
+    const [hx, hy] = pt(((h % 12) + m / 60) * 30, 24), [mx, my] = pt(m * 6, 38);
+    s += `<line x1="${c}" y1="${c}" x2="${mx}" y2="${my}" stroke="#d63b3b" stroke-width="2.5" stroke-linecap="round"/>`;
+    s += `<line x1="${c}" y1="${c}" x2="${hx}" y2="${hy}" stroke="#2f5fc4" stroke-width="4" stroke-linecap="round"/><circle cx="${c}" cy="${c}" r="3" fill="#333"/></svg>`;
+    return s;
+  }
+  // [[say:English text]] becomes a 🔊 button that reads the text aloud (listening practice).
+  // In the printable copy it shows a mark for the parent to read the script from the answer key.
+  const sayBtn = t => PRINT ? `<span class="psay">🔊 แม่อ่านให้ฟัง</span>`
+    : `<button type="button" class="say" data-say="${t.replace(/"/g, "&quot;")}">🔊 ฟัง</button>`;
+  const tok = t => String(t).replace(/\[\[clock:(\d+):(\d+)\]\]/g, (_, h, m) => clock(+h, +m)).replace(/\[\[say:(.+?)\]\]/g, (_, s) => sayBtn(s));
+  let voice = null;
+  const pickVoice = () => { const vs = speechSynthesis.getVoices(); voice = vs.find(v => /^en[-_]US/i.test(v.lang) && /samantha|google|aria|jenny|zira/i.test(v.name)) || vs.find(v => /^en[-_]US/i.test(v.lang)) || vs.find(v => /^en/i.test(v.lang)) || null; };
+  if ("speechSynthesis" in window) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
+  document.addEventListener("click", e => {
+    const b = e.target.closest(".say"); if (!b) return;
+    e.preventDefault(); e.stopPropagation();
+    if (!("speechSynthesis" in window)) { alert("เครื่องนี้อ่านออกเสียงไม่ได้ ให้คุณแม่อ่านให้ฟังนะ"); return; }
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(b.dataset.say); u.lang = "en-US"; u.rate = 0.8; if (voice) u.voice = voice;
+    document.querySelectorAll(".say.on").forEach(x => x.classList.remove("on")); b.classList.add("on");
+    u.onend = u.onerror = () => b.classList.remove("on");
+    speechSynthesis.speak(u);
+  }, true);
+  const S = EXAM.sections.map(s => ({ s, max: s.items.reduce((n, it) => n + (Array.isArray(it.a) ? it.a.length : 1), 0), checked: false, score: 0, node: null, recs: [] }));
+
+  const TOTAL = S.reduce((n, x) => n + x.max, 0);
+  app.append(el("h1", "", EXAM.title), el("p", "sub", EXAM.sub || ""),
+    PRINT ? el("div", "info", `<span>ชื่อ ..............................................</span><span>วันที่ ....................</span><span>คะแนน ........ / ${TOTAL}</span>`)
+          : el("p", "how", "กดเลือกคำตอบให้ครบ แล้วกด “ตรวจตอนนี้” เพื่อดูคะแนนแต่ละตอน"));
+  const holder = el("div"); app.append(holder);
+  const msg = el("div", "msg"); app.append(msg);
+
+  const TH = ["ก", "ข", "ค", "ง", "จ"];
+  function shuffle(a) {
+    const r = a.slice();
+    for (let k = r.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [r[k], r[j]] = [r[j], r[k]]; }
+    return r;
+  }
+  // New random order of questions (and of each question's own choices) every time a section is drawn.
+  // Sections marked "fixed" (e.g. the ledger, where order matters) keep their order.
+  function shuffled(s) {
+    const items = s.fixed ? s.items.slice() : shuffle(s.items);
+    return items.map((it, n) => {
+      let q = it.q;
+      if (!s.fixed) q = q.replace(/^((?:\S+\s)?)\d+\.\s+/, "$1").replace(/^/, (n + 1) + ". ");
+      if (Array.isArray(it.a) || !it.o) return Object.assign({}, it, { q });
+      const pref = it.o.every(o => /^[ก-ฮ]\.\s/.test(o));
+      const order = shuffle(it.o.map((_, k) => k));
+      const o = order.map((k, n2) => (pref ? TH[n2] + ". " : "") + it.o[k].replace(/^[ก-ฮ]\.\s*/, ""));
+      return Object.assign({}, it, { q, o, a: order.indexOf(it.a) });
+    });
+  }
+
+  function render(i) {
+    const st = S[i], s = Object.assign({}, st.s, { items: PRINT ? st.s.items : shuffled(st.s) });
+    st.checked = false; st.score = 0; st.recs = [];
+    const box = el("section", "sec");
+    const hd = el("h2", "", `<span>${s.title}</span>`);
+    const badge = el("span", "badge", `${PRINT ? "" : "เต็ม "}${st.max} คะแนน`);
+    hd.append(badge); box.append(hd);
+    if (s.dir) box.append(el("p", "dir", (PRINT && s.pdir) || s.dir));
+    if (s.pre) box.append(el("div", "pre", tok(s.pre)));
+    if (PRINT && s.bank && !s.num) box.append(el("div", "pbank", s.bank.map(b => `<span>${b}</span>`).join("")));
+
+    s.items.forEach(it => {
+      const d = el("div", "it");
+      const rec = { it, d, fields: [], btns: [], choice: null };
+      if (Array.isArray(it.a)) {
+        const q = el("div", "q", tok(it.q).replace(/\{\}/g, '<span class="slot"></span>'));
+        q.querySelectorAll(".slot").forEach(slot => {
+          let f;
+          if (PRINT) {
+            f = el("span", "pblank" + (s.num ? "" : " wide"));
+          } else if (s.num) {
+            f = el("input", "num"); f.type = "text"; f.inputMode = "numeric"; f.autocomplete = "off";
+          } else {
+            f = el("select");
+            f.append(new Option("— เลือก —", ""));
+            (it.bank || s.bank).forEach(b => f.append(new Option(b, b)));
+          }
+          slot.replaceWith(f); rec.fields.push(f);
+        });
+        d.append(q);
+      } else {
+        const opts = it.o || s.opts;
+        const row = el("div", s.opts && !it.o ? "inline" : "");
+        row.append(el("div", "q", tok(it.q)));
+        const wrap = el("div", "opts");
+        opts.forEach((o, k) => {
+          if (PRINT) { wrap.append(el("span", "popt", (/^[ก-ฮ]\.\s/.test(o) ? "" : "○ ") + tok(o))); return; }
+          const b = el("button", "opt", tok(o)); b.type = "button";
+          b.onclick = () => { if (st.checked) return; rec.choice = k; rec.btns.forEach((x, j) => x.classList.toggle("sel", j === k)); };
+          rec.btns.push(b); wrap.append(b);
+        });
+        row.append(wrap); d.append(row);
+      }
+      rec.fb = el("div", "fb"); d.append(rec.fb);
+      st.recs.push(rec); box.append(d);
+    });
+
+    if (PRINT) { if (st.node) st.node.replaceWith(box); else holder.append(box); st.node = box; return; }
+    const acts = el("div", "acts");
+    const bc = el("button", "btn", "ตรวจตอนนี้");
+    bc.onclick = () => { const n = blanks(i); if (n && !confirm(`ยังไม่ได้ตอบอีก ${n} ข้อ จะตรวจเลยไหม?`)) return; check(i); };
+    const br = el("button", "btn ghost", "ทำตอนนี้ใหม่"); br.onclick = () => render(i);
+    acts.append(bc, br); box.append(acts);
+    st.badge = badge; st.bc = bc;
+
+    if (st.node) st.node.replaceWith(box); else holder.append(box);
+    st.node = box;
+    update();
+  }
+
+  function blanks(i) {
+    return S[i].recs.reduce((n, r) => n + (Array.isArray(r.it.a) ? r.fields.filter(f => f.value === "").length : (r.choice == null ? 1 : 0)), 0);
+  }
+
+  function check(i) {
+    const st = S[i];
+    if (st.checked) return;
+    let score = 0;
+    st.recs.forEach(r => {
+      const it = r.it; let html = "";
+      if (Array.isArray(it.a)) {
+        const wrongs = [];
+        r.fields.forEach((f, k) => {
+          const ok = f.value !== "" && norm(f.value) === norm(it.a[k]);
+          f.classList.add(ok ? "right" : "wrong"); f.disabled = true;
+          if (ok) score++; else wrongs.push(it.a[k]);
+        });
+        html = wrongs.length ? `✗ เฉลย: ${it.a.join(" / ")}` : "✓ ถูกต้อง";
+        r.fb.className = "fb " + (wrongs.length ? "no" : "ok");
+      } else {
+        const opts = it.o || st.s.opts;
+        const ok = r.choice === it.a;
+        r.btns.forEach((b, k) => { b.disabled = true; b.classList.remove("sel"); });
+        r.btns[it.a].classList.add("right");
+        if (r.choice != null && !ok) r.btns[r.choice].classList.add("wrong");
+        if (ok) score++;
+        html = ok ? "✓ ถูกต้อง" : (r.choice == null ? "ยังไม่ได้ตอบ · " : "✗ ") + "เฉลย: " + opts[it.a].replace(/<[^>]+>/g, "");
+        r.fb.className = "fb " + (ok ? "ok" : "no");
+      }
+      if (it.e) html += `<span class="e">💡 ${it.e}</span>`;
+      r.fb.innerHTML = html;
+    });
+    st.checked = true; st.score = score;
+    st.badge.textContent = `ได้ ${score} / ${st.max} คะแนน`;
+    st.badge.className = "badge " + (score / st.max >= 0.8 ? "done" : "mid");
+    st.bc.disabled = true; st.bc.style.opacity = .5;
+    update();
+  }
+
+  function update() {
+    const done = S.filter(x => x.checked);
+    const max = S.reduce((n, x) => n + x.max, 0);
+    const got = done.reduce((n, x) => n + x.score, 0);
+    const gotMax = done.reduce((n, x) => n + x.max, 0);
+    document.getElementById("tot").textContent = done.length
+      ? `ตรวจแล้ว ${done.length}/${S.length} ตอน · ได้ ${got}/${gotMax} คะแนน`
+      : `ยังไม่ได้ตรวจ · เต็ม ${max} คะแนน`;
+    if (done.length === S.length) {
+      const p = got / max;
+      const m = p >= .9 ? "เก่งมาก! ⭐⭐⭐" : p >= .7 ? "ดีมาก! ⭐⭐" : p >= .5 ? "พอใช้ ทบทวนข้อที่ผิดอีกนิดนะ ⭐" : "ทบทวนข้อที่ผิด แล้วลองทำใหม่นะ 💪";
+      msg.textContent = `รวม ${got} / ${max} คะแนน — ${m}`;
+    } else msg.textContent = "";
+  }
+
+  if (PRINT) {
+    document.querySelector(".total").remove();
+    S.forEach((_, i) => render(i));
+    app.append(el("p", "score", `รวมคะแนน ........ / ${TOTAL} &nbsp; เก่งมาก! ⭐`));
+    return;
+  }
+  document.getElementById("checkAll").onclick = () => {
+    const n = S.reduce((t, x, i) => t + (x.checked ? 0 : blanks(i)), 0);
+    if (n && !confirm(`ยังไม่ได้ตอบอีก ${n} ข้อ จะตรวจทุกตอนเลยไหม?`)) return;
+    S.forEach((_, i) => check(i));
+  };
+  document.getElementById("resetAll").onclick = () => {
+    if (!confirm("ลบคำตอบทั้งหมดแล้วเริ่มใหม่?")) return; S.forEach((_, i) => render(i)); window.scrollTo({ top: 0, behavior: "smooth" }); };
+  S.forEach((_, i) => render(i));
+})();
+</script>
+</body>
+</html>

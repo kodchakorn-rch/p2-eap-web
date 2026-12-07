@@ -75,6 +75,7 @@
   .info { display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; border-bottom:2px dashed #555; padding-bottom:10px; margin:8px 0 6px; }
   .pblank { display:inline-block; min-width:60px; border-bottom:1.5px dotted #333; margin:0 4px; height:1.2em; vertical-align:bottom; }
   .pblank.wide { min-width:150px; }
+  .pchoice { font-weight:600; margin:0 4px; white-space:nowrap; }
   .popt { margin-right:22px; }
   .pbank { display:flex; flex-wrap:wrap; gap:10px; border:2px solid #444; border-radius:10px; padding:8px; margin-bottom:8px; justify-content:center; }
   .pbank span { border:1.5px solid #888; border-radius:8px; padding:2px 12px; }
@@ -288,9 +289,17 @@ const EXAM = {
       const rec = { it, d, fields: [], btns: [], choice: null };
       if (Array.isArray(it.a)) {
         const q = el("div", "q", tok(it.q).replace(/\{\}/g, '<span class="slot"></span>'));
-        q.querySelectorAll(".slot").forEach(slot => {
+        q.querySelectorAll(".slot").forEach((slot, k) => {
           let f;
-          if (PRINT) {
+          // "c": [[...], [...]] gives each blank its own short list of choices (shuffled)
+          const own = it.c && it.c[k] ? shuffle(it.c[k]) : null;
+          if (own && PRINT) {
+            f = el("span", "pchoice", "( " + own.join(" / ") + " )");
+          } else if (own) {
+            f = el("select");
+            f.append(new Option("— เลือก —", ""));
+            own.forEach(b => f.append(new Option(b, b)));
+          } else if (PRINT) {
             f = el("span", "pblank" + (s.num ? "" : " wide"));
           } else if (s.num) {
             f = el("input", "num"); f.type = "text"; f.inputMode = "numeric"; f.autocomplete = "off";

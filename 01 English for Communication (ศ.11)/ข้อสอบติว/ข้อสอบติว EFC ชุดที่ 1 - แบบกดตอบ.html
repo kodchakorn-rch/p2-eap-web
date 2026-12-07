@@ -75,6 +75,7 @@
   .info { display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; border-bottom:2px dashed #555; padding-bottom:10px; margin:8px 0 6px; }
   .pblank { display:inline-block; min-width:60px; border-bottom:1.5px dotted #333; margin:0 4px; height:1.2em; vertical-align:bottom; }
   .pblank.wide { min-width:150px; }
+  .pchoice { font-weight:600; margin:0 4px; white-space:nowrap; }
   .popt { margin-right:22px; }
   .pbank { display:flex; flex-wrap:wrap; gap:10px; border:2px solid #444; border-radius:10px; padding:8px; margin-bottom:8px; justify-content:center; }
   .pbank span { border:1.5px solid #888; border-radius:8px; padding:2px 12px; }
@@ -153,15 +154,15 @@ const EXAM = {
     {
       "title": "Part 4 Fill in the blanks (เติมคำ)",
       "dir": "Choose the word for each blank. เลือกคำเติมในช่องว่าง",
-      "bank": ["went", "bought", "buy", "won", "lost", "goals", "well", "fun", "last weekend", "next to"],
+      "pdir": "Circle the correct word. วงคำที่ถูกต้องในวงเล็บ",
       "items": [
-        { "q": "1. A: I went to the mall {} . B: Did you {} anything?", "a": ["last weekend", "buy"] },
-        { "q": "2. A: Yes. I {} a new bicycle.", "a": ["bought"], "e": "buy → bought (ซื้อ)" },
-        { "q": "3. We {} our soccer game! We are so happy!", "a": ["won"], "e": "win → won (ชนะ)" },
-        { "q": "4. A: Did you score any {} ? B: No, but I played {} .", "a": ["goals", "well"] },
-        { "q": "5. We {} our game. We are sad. 😢", "a": ["lost"], "e": "lose → lost (แพ้)" },
-        { "q": "6. I {} to the river. I went fishing. It was {} !", "a": ["went", "fun"], "e": "go → went (ไป)" },
-        { "q": "7. The shoe store is {} the library.", "a": ["next to"] }
+        { "q": "1. A: I went to the mall {} . B: Did you {} anything?", "a": ["last weekend", "buy"], "c": [["last weekend", "tomorrow", "next week"], ["buy", "bought", "buys"]], "e": "Did you + กริยาช่อง 1 (buy)" },
+        { "q": "2. A: Yes. I {} a new bicycle.", "a": ["bought"], "c": [["bought", "buy", "went"]], "e": "buy → bought (ซื้อ)" },
+        { "q": "3. We {} our soccer game! We are so happy!", "a": ["won"], "c": [["won", "lost", "went"]], "e": "win → won (ชนะ)" },
+        { "q": "4. A: Did you score any {} ? B: No, but I played {} .", "a": ["goals", "well"], "c": [["goals", "money", "shoes"], ["well", "tired", "sad"]] },
+        { "q": "5. We {} our game. We are sad. 😢", "a": ["lost"], "c": [["lost", "won", "bought"]], "e": "lose → lost (แพ้)" },
+        { "q": "6. I {} to the river. I went fishing. It was {} !", "a": ["went", "fun"], "c": [["went", "go", "bought"], ["fun", "sad", "tired"]], "e": "go → went (ไป)" },
+        { "q": "7. The shoe store is {} the library.", "a": ["next to"], "c": [["next to", "went", "goals"]] }
       ]
     },
     {
@@ -219,12 +220,15 @@ const EXAM = {
     {
       "title": "Part 9 Discover (เติมคำในเรื่อง)",
       "dir": "Choose the word for each blank. เลือกคำเติมในเรื่อง (มาจากหน้า Discover ในหนังสือ)",
-      "bank": ["market", "bigger", "malls", "easier", "nature", "camp", "enjoy", "win", "team", "lose", "best"],
+      "pdir": "Circle the correct word. วงคำที่ถูกต้องในวงเล็บ (มาจากหน้า Discover ในหนังสือ)",
       "fixed": true,
       "items": [
-        { "q": "1. How Shopping Has Changed: In the past, people went to the {} . With time, stores got {} and bigger. Then {} appeared. Malls make shopping {} .", "a": ["market", "bigger", "malls", "easier"] },
-        { "q": "2. Hiking: A hike is a very long walk in {} . You can hike for one day, or you can {} there. If you like nature, you'll {} hiking.", "a": ["nature", "camp", "enjoy"] },
-        { "q": "3. Winning and Losing: It feels great to {} ! There is always a {} that loses. You feel sad when you {} . Be a good player and always do your {} .", "a": ["win", "team", "lose", "best"] }
+        { "q": "1. How Shopping Has Changed: In the past, people went to the {} . With time, stores got {} and bigger. Then {} appeared. Malls make shopping {} .", "a": ["market", "bigger", "malls", "easier"],
+          "c": [["market", "easier", "bigger"], ["bigger", "market", "malls"], ["malls", "easier", "bigger"], ["easier", "malls", "market"]] },
+        { "q": "2. Hiking: A hike is a very long walk in {} . You can hike for one day, or you can {} there. If you like nature, you'll {} hiking.", "a": ["nature", "camp", "enjoy"],
+          "c": [["nature", "camp", "walks"], ["camp", "nature", "forest"], ["enjoy", "forest", "walks"]] },
+        { "q": "3. Winning and Losing: It feels great to {} ! There is always a {} that loses. You feel sad when you {} . Be a good player and always do your {} .", "a": ["win", "team", "lose", "best"],
+          "c": [["win", "team", "best"], ["team", "win", "lose"], ["lose", "best", "team"], ["best", "lose", "win"]] }
       ]
     }
   ]
@@ -314,9 +318,17 @@ const EXAM = {
       const rec = { it, d, fields: [], btns: [], choice: null };
       if (Array.isArray(it.a)) {
         const q = el("div", "q", tok(it.q).replace(/\{\}/g, '<span class="slot"></span>'));
-        q.querySelectorAll(".slot").forEach(slot => {
+        q.querySelectorAll(".slot").forEach((slot, k) => {
           let f;
-          if (PRINT) {
+          // "c": [[...], [...]] gives each blank its own short list of choices (shuffled)
+          const own = it.c && it.c[k] ? shuffle(it.c[k]) : null;
+          if (own && PRINT) {
+            f = el("span", "pchoice", "( " + own.join(" / ") + " )");
+          } else if (own) {
+            f = el("select");
+            f.append(new Option("— เลือก —", ""));
+            own.forEach(b => f.append(new Option(b, b)));
+          } else if (PRINT) {
             f = el("span", "pblank" + (s.num ? "" : " wide"));
           } else if (s.num) {
             f = el("input", "num"); f.type = "text"; f.inputMode = "numeric"; f.autocomplete = "off";

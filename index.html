@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>แผนสอบ ป.2 EAP</title>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f6f7fb; --card: #ffffff; --ink: #1d2433; --muted: #5d6678; --line: #e2e5ee;
+    --accent: #3b6fd8; --today: #e8590c;
+    --d1: #7c4dcc; --d1bg: #f1ebfb;
+    --d2: #1f8a5b; --d2bg: #e6f5ee;
+    --d3: #c2410c; --d3bg: #fdeee5;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #14161c; --card: #1e2129; --ink: #e9ecf3; --muted: #a2a9b8; --line: #323745;
+      --accent: #7ea2ff; --today: #ff8a4c;
+      --d1: #b79cff; --d1bg: #2a2340; --d2: #5fd3a0; --d2bg: #1a3329; --d3: #ff9e6b; --d3bg: #3a2418;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: "Sarabun", Tahoma, sans-serif; font-size: 17px; line-height: 1.55; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 20px 16px 48px; }
+  header h1 { margin: 0; font-size: 28px; }
+  header p { margin: 4px 0 0; color: var(--muted); }
+  .count { display: inline-block; margin-top: 10px; background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 4px 14px; font-weight: 600; }
+  .count b { color: var(--today); }
+
+  h2 { font-size: 20px; margin: 28px 0 10px; }
+  .days { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 14px; }
+  .day { background: var(--card); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+  .day .hd { padding: 10px 14px; font-weight: 700; }
+  .day .hd small { display: block; font-weight: 400; color: var(--muted); }
+  .day[data-d="1"] .hd { background: var(--d1bg); color: var(--d1); }
+  .day[data-d="2"] .hd { background: var(--d2bg); color: var(--d2); }
+  .day[data-d="3"] .hd { background: var(--d3bg); color: var(--d3); }
+  .subj { display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; background: none; border: 0; border-top: 1px solid var(--line); padding: 10px 14px; font: inherit; color: inherit; cursor: pointer; }
+  .subj:hover, .subj.on { background: var(--bg); }
+  .subj { align-items: flex-start; }
+  .subj .ic { font-size: 22px; width: 28px; text-align: center; }
+  .subj .tp { display: flex; flex-direction: column; margin-top: 4px; font-weight: 400; font-size: 14.5px; line-height: 1.45; color: var(--ink); }
+  .subj .nm { flex: 1; font-weight: 600; }
+  .subj .tm { color: var(--muted); font-size: 14px; white-space: nowrap; }
+  .tag { font-size: 12px; border-radius: 999px; padding: 1px 8px; white-space: nowrap; }
+  .tag.ok { background: var(--d2bg); color: var(--d2); }
+  .tag.no { background: var(--bg); color: var(--muted); border: 1px solid var(--line); }
+
+  .note { color: var(--muted); font-size: 15px; margin: 10px 2px 0; }
+
+  #detail { margin-top: 22px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px; scroll-margin-top: 12px; }
+  #detail.empty { color: var(--muted); text-align: center; padding: 28px; }
+  #detail h3 { margin: 0; font-size: 22px; }
+  #detail .meta { color: var(--muted); margin: 2px 0 12px; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  @media (max-width: 720px) { .cols { grid-template-columns: 1fr; } }
+  .cols h4 { margin: 0 0 6px; font-size: 16px; color: var(--accent); }
+  .cols ul { margin: 0; padding-left: 20px; }
+  .exams { display: flex; flex-direction: column; gap: 8px; }
+  .ex { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; }
+  .ex .t { flex: 1; font-weight: 600; min-width: 140px; }
+  .btn { display: inline-block; text-decoration: none; font: inherit; font-size: 15px; border-radius: 8px; padding: 4px 12px; border: 1px solid var(--accent); color: var(--accent); background: none; cursor: pointer; }
+  .btn.p { background: var(--accent); color: #fff; }
+  .frame { margin-top: 16px; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: #fff; }
+  .frame iframe { display: block; width: 100%; height: 75vh; border: 0; }
+
+  .plan { background: var(--card); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+  .row { display: grid; grid-template-columns: 130px 1fr; border-top: 1px solid var(--line); }
+  .row:first-child { border-top: 0; }
+  .row .dt { padding: 10px 14px; font-weight: 600; background: var(--bg); }
+  .row .what { padding: 10px 14px; }
+  .row.exam .dt { color: var(--today); }
+  .row.now { outline: 2px solid var(--today); outline-offset: -2px; }
+  .row.now .dt::after { content: " ← วันนี้"; color: var(--today); font-size: 13px; }
+  @media (max-width: 520px) { .row { grid-template-columns: 1fr; } .row .dt { padding-bottom: 2px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>📚 แผนสอบกลางภาค ป.2 EAP</h1>
+    <p>ภาคเรียนที่ 2 ปีการศึกษา 2569 · กดชื่อวิชาเพื่อดูเนื้อหาและข้อสอบติว</p>
+    <span class="count" id="count"></span>
+  </header>
+
+  <h2>🗓️ วันสอบ</h2>
+  <div class="days" id="days"></div>
+  <p class="note">อ. 15 – พ. 16 ธ.ค. หยุดอ่านหนังสือ · ศ. 18 ธ.ค. เรียนปกติ · การงานอาชีพ และ ศิลปะ-ดนตรี-นาฏศิลป์ เก็บคะแนนปฏิบัติ (ไม่มีสอบข้อเขียน)</p>
+
+  <div id="detail" class="empty">👆 กดชื่อวิชาด้านบน เพื่อดูเนื้อหาที่ออกสอบและข้อสอบติว</div>
+
+  <h2>✏️ ตารางอ่านหนังสือแนะนำ</h2>
+  <div class="plan" id="plan"></div>
+</div>
+
+<script>
+const S = [
+  { id:"efc", d:1, ic:"🗣️", nm:"English for Communication", tm:"08.00–08.50", min:50,
+    dir:"01 English for Communication (ศ.11)",
+    c:["Unit 7 Let's Go Shopping — คำศัพท์สถานที่ซื้อของ (supermarket, cashier), ถามราคา \"How much is it?\", ของใช้/ของชำ, อ่านจากภาพเด็กซื้อแอปเปิล",
+       "Unit 8 Weekends Are Fun — วันเสาร์-อาทิตย์ กิจกรรมยามว่าง สถานที่ (Saturday, park, bike), ฟังเรื่องสั้นกิจกรรมวันหยุด",
+       "Unit 9 We Won! — เกม กีฬา คะแนน การชนะ (football, winning team), บทสนทนาผลการแข่งขัน"],
+    ex:[] },
+  { id:"sci", d:2, ic:"🔬", nm:"วิทยาศาสตร์", tm:"08.10–09.10", min:60,
+    dir:"02 วิทยาศาสตร์ (จ.14)",
+    c:["สมบัติการดูดซับน้ำของวัสดุ","การนำวัสดุมาผสมรวมกัน","แหล่งกำเนิดแสง","การเคลื่อนที่ของแสงและการมองเห็น"],
+    ex:[{ t:"ชุดที่ 1 (49 คะแนน)", f:"ข้อสอบติว/ข้อสอบติววิทย์ ชุดที่ 1 - แบบกดตอบ.html", p:"ข้อสอบติว/ข้อสอบติววิทย์ ชุดที่ 1.html", k:"ข้อสอบติว/เฉลย ข้อสอบติววิทย์ ชุดที่ 1.md" }] },
+  { id:"eng", d:2, ic:"🔤", nm:"ภาษาอังกฤษ", tm:"09.50–10.40", min:50,
+    dir:"03 ภาษาอังกฤษ (จ.14)",
+    c:["Vocabulary unit 5–6","this, that, these, those","Whose ... is this? / Whose ... are these?","Am / Is / Are + adjective","The Months; our, their","Reading Comprehension"],
+    ex:[] },
+  { id:"hea", d:2, ic:"💪", nm:"สุขศึกษา", tm:"10.50–11.30", min:40,
+    dir:"04 สุขศึกษา (จ.14)",
+    c:["ความหมายและลักษณะของคนที่มีสุขภาพดี","การเลือกรับประทานอาหารที่มีประโยชน์","ของเล่นของใช้ที่ส่งผลต่อสุขภาพ","การป้องกันโรคและการบาดเจ็บ"],
+    ex:[] },
+  { id:"his", d:2, ic:"🏛️", nm:"ประวัติศาสตร์", tm:"12.50–13.40", min:50,
+    dir:"05 ประวัติศาสตร์ (จ.14)",
+    c:["หน่วยที่ 3 บทที่ 1 บุคคลสำคัญของไทย","บอกประวัติและผลงานของบุคคลที่ทำประโยชน์ต่อท้องถิ่นและประเทศชาติ"],
+    ex:[] },
+  { id:"mat", d:3, ic:"➗", nm:"คณิตศาสตร์", tm:"08.10–09.10", min:60,
+    dir:"06 คณิตศาสตร์ (พฤ.17)",
+    c:["บทที่ 6 การหาร","บทที่ 7 เวลา"],
+    ex:[{ t:"ชุดที่ 1 (68 คะแนน)", f:"ข้อสอบติว/ข้อสอบติวคณิต ชุดที่ 1 - แบบกดตอบ.html", p:"ข้อสอบติว/ข้อสอบติวคณิต ชุดที่ 1.html", k:"ข้อสอบติว/เฉลย ข้อสอบติวคณิต ชุดที่ 1.md" }] },
+  { id:"soc", d:3, ic:"🪙", nm:"สังคมศึกษา", tm:"09.50–10.40", min:50,
+    dir:"07 สังคมศึกษา (พฤ.17)",
+    c:["การจัดการรายได้ รายจ่าย และการออม","การแลกเปลี่ยนสินค้าและบริการ"],
+    ex:[{ t:"ชุดที่ 1 (53 คะแนน)", f:"ข้อสอบติว/ข้อสอบติวสังคม ชุดที่ 1 - แบบกดตอบ.html", p:"ข้อสอบติว/ข้อสอบติวสังคม ชุดที่ 1.html", k:"ข้อสอบติว/เฉลย ข้อสอบติวสังคม ชุดที่ 1.md" }] },
+  { id:"chi", d:3, ic:"🏮", nm:"ภาษาจีน", tm:"10.50–11.40", min:50,
+    dir:"08 ภาษาจีน (พฤ.17)",
+    c:["คำศัพท์และบทสนทนา บทที่ 7–9 (หน้า 1–21)"],
+    ex:[] },
+  { id:"tha", d:3, ic:"📖", nm:"ภาษาไทย", tm:"12.50–13.40", min:50,
+    dir:"09 ภาษาไทย (พฤ.17)",
+    c:["หน่วยที่ 11–13: การผันอักษร, คำที่มีพยัญชนะควบกล้ำ, คำที่มีอักษรนำ (หน้า 67–87)",
+       "ภาษาพาทีบทที่ 7–9 (หน้า 102–153)",
+       "วรรณคดีลำนำบทที่ 1 หน้า 1–13 (บทอาขยานกาดำ)",
+       "วรรณคดีลำนำบทที่ 3 หน้า 24–43 (บทอาขยานสักวา)"],
+    ex:[] },
+];
+// Short topic list shown on the exam-day cards (EAP scope only)
+const K = {
+  efc:["Unit 7 Let's Go Shopping — สถานที่ซื้อของ, ถามราคา “How much is it?”","Unit 8 Weekends Are Fun — วันหยุด กิจกรรมยามว่าง (ฟังเรื่องสั้น)","Unit 9 We Won! — กีฬา คะแนน การชนะ"],
+  sci:["สมบัติการดูดซับน้ำของวัสดุ","การนำวัสดุมาผสมรวมกัน","แหล่งกำเนิดแสง","การเคลื่อนที่ของแสงและการมองเห็น"],
+  eng:["Vocabulary unit 5–6","this, that, these, those","Whose ... is this? / are these?","Am / Is / Are + adjective","The Months; our, their","Reading Comprehension"],
+  hea:["ลักษณะของคนที่มีสุขภาพดี","เลือกกินอาหารที่มีประโยชน์","ของเล่นของใช้ที่ส่งผลต่อสุขภาพ","ป้องกันโรคและการบาดเจ็บ"],
+  his:["บุคคลสำคัญของไทย (หน่วย 3 บทที่ 1)","ประวัติและผลงานที่ทำประโยชน์ต่อท้องถิ่นและประเทศ"],
+  mat:["บทที่ 6 การหาร","บทที่ 7 เวลา"],
+  soc:["การจัดการรายได้ รายจ่าย และการออม","การแลกเปลี่ยนสินค้าและบริการ"],
+  chi:["คำศัพท์และบทสนทนา บทที่ 7–9 (หน้า 1–21)"],
+  tha:["การผันอักษร, คำควบกล้ำ, อักษรนำ (หน้า 67–87)","ภาษาพาทีบทที่ 7–9 (หน้า 102–153)","อาขยานกาดำ (ลำนำบท 1) และสักวา (ลำนำบท 3)"],
+};
+const D = {
+  1:{ t:"วันศุกร์ 11 ธ.ค.", s:"สอบเช้าคาบแรก แล้วเรียนปกติ", date:"2026-12-11" },
+  2:{ t:"วันจันทร์ 14 ธ.ค.", s:"สอบ 4 วิชา", date:"2026-12-14" },
+  3:{ t:"วันพฤหัสบดี 17 ธ.ค.", s:"สอบ 4 วิชา", date:"2026-12-17" },
+};
+const P = [
+  { a:"2026-12-06", b:"2026-12-07", dt:"ส.–อา. 6–7 ธ.ค.", w:"🗣️ <b>English for Communication</b> — Unit 7 ซื้อของ ถามราคา “How much is it?” · Unit 8 กิจกรรมวันหยุด (Saturday, park, bike) · Unit 9 กีฬา คะแนน การชนะ<br>🔬 <b>วิทย์</b> — ทำข้อสอบติวชุดที่ 1 (ดูดซับน้ำ, ผสมวัสดุ)" },
+  { a:"2026-12-08", b:"2026-12-10", dt:"จ.–พ. 8–10 ธ.ค.", w:"🗣️ <b>EFC</b> — ทบทวนคำศัพท์ 3 unit + ฝึกถาม-ตอบซื้อของ วันละนิด<br>🔤 <b>อังกฤษ</b> — this/that/these/those · Whose ... is this? · Am/Is/Are + adjective · The Months · our/their · คำศัพท์ unit 5–6<br>💪 <b>สุขศึกษา</b> — คนสุขภาพดี · อาหารมีประโยชน์ · ของเล่นของใช้กับสุขภาพ · ป้องกันโรคและการบาดเจ็บ" },
+  { a:"2026-12-11", b:"2026-12-11", dt:"ศ. 11 ธ.ค.", w:"📝 <b>สอบ English for Communication</b><br>เย็นนี้ 🏛️ <b>ประวัติ</b> — บุคคลสำคัญของไทย: ประวัติและผลงานที่ทำประโยชน์ต่อท้องถิ่นและประเทศ", exam:1 },
+  { a:"2026-12-12", b:"2026-12-13", dt:"ส.–อา. 12–13 ธ.ค.", w:"🔬 <b>วิทย์</b> — แหล่งกำเนิดแสง · แสงเคลื่อนที่และการมองเห็น + ทบทวนดูดซับน้ำ/ผสมวัสดุ<br>🔤 <b>อังกฤษ</b> — Reading Comprehension + ทวนแกรมมาร์<br>💪 สุขศึกษา · 🏛️ ประวัติ — ทวนรอบสุดท้าย และทำข้อสอบติวทุกวิชา" },
+  { a:"2026-12-14", b:"2026-12-14", dt:"จ. 14 ธ.ค.", w:"📝 <b>สอบ</b> วิทย์ · อังกฤษ · สุขศึกษา · ประวัติ", exam:1 },
+  { a:"2026-12-15", b:"2026-12-15", dt:"อ. 15 ธ.ค.", w:"➗ <b>คณิต</b> — บทที่ 6 การหาร · บทที่ 7 เวลา<br>🪙 <b>สังคม</b> — รายได้ รายจ่าย การออม · บัญชีรายรับ-รายจ่าย · การแลกเปลี่ยนสินค้าและบริการ" },
+  { a:"2026-12-16", b:"2026-12-16", dt:"พ. 16 ธ.ค.", w:"🏮 <b>ภาษาจีน</b> — คำศัพท์และบทสนทนา บทที่ 7–9 (หน้า 1–21)<br>📖 <b>ภาษาไทย</b> — การผันอักษร · คำควบกล้ำ · อักษรนำ (หน้า 67–87) · ภาษาพาทีบทที่ 7–9 · ท่องอาขยานกาดำและสักวา" },
+  { a:"2026-12-17", b:"2026-12-17", dt:"พฤ. 17 ธ.ค.", w:"📝 สอบ คณิต · สังคม · จีน · ไทย 🎉 สอบเสร็จ!", exam:1 },
+];
+
+const enc = p => p.split("/").map(encodeURIComponent).join("/");
+const WEB = location.protocol !== "file:"; // online copy: no answer keys, no "tell Claude" hints
+const today = (() => { const n = new Date(); return new Date(n.getFullYear(), n.getMonth(), n.getDate()); })();
+const iso = d => d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const tISO = iso(today);
+
+// countdown
+const next = Object.values(D).find(x => x.date >= tISO);
+document.getElementById("count").innerHTML = next
+  ? (next.date === tISO ? "วันนี้สอบ! สู้ ๆ นะ 💪" : `อีก <b>${Math.round((new Date(next.date) - today)/864e5)}</b> วัน จะถึงวันสอบ (${next.t})`)
+  : "สอบเสร็จแล้ว 🎉";
+
+// day cards
+const days = document.getElementById("days");
+for (const k of [1,2,3]) {
+  const box = document.createElement("div");
+  box.className = "day"; box.dataset.d = k;
+  box.innerHTML = `<div class="hd">${D[k].t}<small>${D[k].s}</small></div>`;
+  for (const s of S.filter(x => x.d === k)) {
+    const b = document.createElement("button");
+    b.className = "subj"; b.dataset.id = s.id;
+    b.innerHTML = `<span class="ic">${s.ic}</span><span class="nm">${s.nm}<br><span class="tm">${s.tm} · ${s.min} นาที</span> `
+      + (s.ex.length ? `<span class="tag ok">ข้อสอบ ${s.ex.length} ชุด</span>` : `<span class="tag no">ยังไม่มีข้อสอบ</span>`)
+      + `<span class="tp">${K[s.id].map(t => `<span>• ${t}</span>`).join("")}</span></span>`;
+    b.onclick = () => show(s.id, true);
+    box.appendChild(b);
+  }
+  days.appendChild(box);
+}
+
+// detail panel
+function show(id, scroll) {
+  const s = S.find(x => x.id === id); if (!s) return;
+  document.querySelectorAll(".subj").forEach(b => b.classList.toggle("on", b.dataset.id === id));
+  const el = document.getElementById("detail");
+  el.className = "";
+  const exHtml = s.ex.length
+    ? s.ex.map((e,i) => `<div class="ex"><span class="t">📝 ${e.t}</span>
+        <button class="btn p" data-i="${i}">ทำข้อสอบ</button>
+        <a class="btn" href="${enc(s.dir+"/"+e.f)}" target="_blank">เปิดเต็มจอ</a>
+        ${e.p ? `<a class="btn" href="${enc(s.dir+"/"+e.p)}" target="_blank">พิมพ์</a>` : ""}
+        ${e.k && !WEB ? `<a class="btn" href="${enc(s.dir+"/"+e.k)}" target="_blank">เฉลย</a>` : ""}</div>`).join("")
+    : `<div class="ex"><span class="t" style="font-weight:400;color:var(--muted)">ยังไม่มีข้อสอบติว${WEB ? " — แม่กำลังทำให้อยู่นะ" : ` — ใส่ชีทหรือหนังสือในโฟลเดอร์ “${s.dir}” แล้วบอก Claude ได้เลย`}</span></div>`;
+  el.innerHTML = `<h3>${s.ic} ${s.nm}</h3>
+    <div class="meta">${D[s.d].t} · ${s.tm} · ${s.min} นาที</div>
+    <div class="cols">
+      <div><h4>เนื้อหาที่ออกสอบ</h4><ul>${s.c.map(x => `<li>${x}</li>`).join("")}</ul></div>
+      <div><h4>ข้อสอบติว</h4><div class="exams">${exHtml}</div></div>
+    </div>
+    <div id="fr"></div>`;
+  el.querySelectorAll("button[data-i]").forEach(b => b.onclick = () => frame(s, +b.dataset.i));
+  if (s.ex.length) frame(s, 0);
+  try { history.replaceState(null, "", "#" + id); } catch (e) {}
+  if (scroll) el.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+function frame(s, i) {
+  document.getElementById("fr").innerHTML =
+    `<div class="frame"><iframe src="${enc(s.dir+"/"+s.ex[i].f)}" title="${s.ex[i].t}"></iframe></div>`;
+}
+
+// study plan
+document.getElementById("plan").innerHTML = P.map(r =>
+  `<div class="row${r.exam ? " exam" : ""}${tISO >= r.a && tISO <= r.b ? " now" : ""}">
+     <div class="dt">${r.dt}</div><div class="what">${r.w}</div></div>`).join("");
+
+if (location.hash) show(location.hash.slice(1), false);
+</script>
+</body>
+</html>

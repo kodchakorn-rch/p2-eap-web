@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ข้อสอบติว</title>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#fff8ee; --card:#ffffff; --ink:#1d2433; --muted:#6b7280; --line:#e7e0d4; --acc:#3b6fd8; --sel:#e6eeff;
+          --ok:#1f8a5b; --okbg:#e2f6eb; --no:#d63b3b; --nobg:#fde8e8; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:"Sarabun",Tahoma,sans-serif; font-size:19px; line-height:1.55; }
+  .wrap { max-width:820px; margin:0 auto; padding:16px 16px 24px; }
+  h1 { font-size:26px; text-align:center; margin:8px 0 2px; }
+  .sub { text-align:center; color:var(--muted); margin:0 0 6px; }
+  .how { text-align:center; font-size:16px; color:var(--muted); margin:0 0 12px; }
+  .sec { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:16px; margin:14px 0; }
+  .sec h2 { display:flex; justify-content:space-between; align-items:center; gap:10px; margin:0 0 4px; font-size:21px; }
+  .badge { font-size:16px; font-weight:600; border-radius:999px; padding:2px 12px; background:var(--bg); border:1px solid var(--line); white-space:nowrap; }
+  .badge.done { background:var(--okbg); color:var(--ok); border-color:transparent; }
+  .badge.mid { background:#fff1db; color:#b45309; border-color:transparent; }
+  .dir { color:var(--muted); margin:0 0 10px; font-size:17px; }
+  .pre { margin:0 0 10px; }
+  .story { border:2px dashed var(--line); border-radius:12px; padding:10px 14px; text-indent:2em; }
+  .pre table { border-collapse:collapse; width:100%; }
+  .pre th, .pre td { border:1px solid #c9c2b6; padding:6px 8px; text-align:center; }
+  .pre th { background:#f6f2ea; }
+  .pre td.l { text-align:left; }
+  .it { padding:10px 0; border-top:1px solid var(--line); }
+  .it:first-of-type { border-top:0; }
+  .q { margin-bottom:6px; }
+  .inline { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:6px 12px; }
+  .inline .q { margin:0; }
+  .opts { display:flex; flex-wrap:wrap; gap:8px; }
+  .opt { font:inherit; font-size:17px; border:2px solid var(--line); background:#fff; border-radius:12px; padding:6px 14px; min-height:44px; cursor:pointer; color:inherit; text-align:left; }
+  .opt:hover:not(:disabled) { border-color:var(--acc); }
+  .opt.sel { border-color:var(--acc); background:var(--sel); font-weight:600; }
+  .opt.right { border-color:var(--ok); background:var(--okbg); font-weight:600; }
+  .opt.wrong { border-color:var(--no); background:var(--nobg); text-decoration:line-through; }
+  .opt:disabled { cursor:default; }
+  select, input.num { font:inherit; font-size:17px; border:2px solid var(--line); border-radius:10px; padding:4px 8px; background:#fff; color:inherit; max-width:100%; margin:2px 0; }
+  input.num { width:84px; text-align:center; }
+  select.right, input.right { border-color:var(--ok); background:var(--okbg); }
+  select.wrong, input.wrong { border-color:var(--no); background:var(--nobg); }
+  .fb { font-size:16px; margin-top:6px; }
+  .fb.ok { color:var(--ok); }
+  .fb.no { color:var(--no); }
+  .fb .e { color:var(--muted); display:block; }
+  .acts { display:flex; gap:10px; margin-top:12px; flex-wrap:wrap; }
+  .btn { font:inherit; font-size:17px; font-weight:600; border-radius:12px; padding:8px 18px; cursor:pointer; border:2px solid var(--acc); background:var(--acc); color:#fff; }
+  .btn.ghost { background:#fff; color:var(--acc); }
+  .total { position:sticky; bottom:0; background:var(--card); border-top:1px solid var(--line); padding:10px 16px; box-shadow:0 -4px 16px rgba(0,0,0,.06); }
+  .total .in { max-width:820px; margin:0 auto; display:flex; gap:10px; align-items:center; justify-content:space-between; flex-wrap:wrap; }
+  .big { font-size:20px; font-weight:700; }
+  .msg { text-align:center; font-size:24px; font-weight:700; margin:18px 0 6px; }
+  .clk { display:inline-block; vertical-align:middle; margin:2px 6px; }
+  .cal { border-collapse:collapse; margin:0 auto; }
+  .cal th, .cal td { border:1px solid #c9c2b6; padding:4px 8px; text-align:center; min-width:38px; }
+  .cal caption { font-weight:700; padding:4px; }
+  .cal .sun { color:#d63b3b; }
+  /* printable mode */
+  body.print { background:#fff; }
+  body.print .sec { border:0; border-radius:0; padding:0; margin:18px 0; }
+  body.print .sec h2 { background:#eef3ff; border-left:6px solid #3b6fd8; padding:4px 10px; }
+  body.print .badge { background:none; border:0; }
+  body.print .dir { color:#111; font-weight:600; }
+  body.print .it { border-top:0; padding:6px 0; break-inside:avoid; }
+  .info { display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; border-bottom:2px dashed #555; padding-bottom:10px; margin:8px 0 6px; }
+  .pblank { display:inline-block; min-width:60px; border-bottom:1.5px dotted #333; margin:0 4px; height:1.2em; vertical-align:bottom; }
+  .pblank.wide { min-width:150px; }
+  .popt { margin-right:22px; }
+  .pbank { display:flex; flex-wrap:wrap; gap:10px; border:2px solid #444; border-radius:10px; padding:8px; margin-bottom:8px; justify-content:center; }
+  .pbank span { border:1.5px solid #888; border-radius:8px; padding:2px 12px; }
+  .score { text-align:right; font-weight:600; margin-top:18px; }
+  @page { size:A4; margin:14mm; }
+  @media print { .acts, .total { display:none; } body { font-size:18px; } .wrap { padding:0; } }
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<div class="total"><div class="in">
+  <span class="big" id="tot"></span>
+  <span class="acts" style="margin:0">
+    <button class="btn" id="checkAll">ตรวจทุกตอน</button>
+    <button class="btn ghost" id="resetAll">เริ่มใหม่ทั้งหมด</button>
+  </span>
+</div></div>
+<script>
+
+const EXAM = {
+  "title": "ข้อสอบติวสังคม ชุดที่ 1",
+  "sub": "ป.2 EAP · กลางภาค 2/2569 · เต็ม 53 คะแนน",
+  "sections": [
+    {
+      "title": "ตอนที่ 1 เลือกคำตอบ",
+      "dir": "กดเลือกคำตอบที่ถูกต้องที่สุด",
+      "items": [
+        { "q": "1. ข้อใดเป็น <b>รายได้</b> ของครอบครัว", "o": ["ก. เงินเดือน", "ข. ค่าไฟ", "ค. ค่าอาหาร"], "a": 0 },
+        { "q": "2. ข้อใดเป็น <b>รายจ่าย</b> ของครอบครัว", "o": ["ก. ค่าจ้าง", "ข. ค่าน้ำ", "ค. กำไรจากการขายของ"], "a": 1 },
+        { "q": "3. “การใช้จ่ายไม่ให้เกินกว่ารายรับ” หมายความว่าอย่างไร", "o": ["ก. ใช้จ่ายเงินน้อยกว่ารายรับ", "ข. ใช้จ่ายเงินมากกว่ารายรับ", "ค. ไม่ใช้เงินเลย"], "a": 0 },
+        { "q": "4. ถ้าเราใช้จ่ายเงินมากกว่ารายรับ จะเกิดผลอย่างไร", "o": ["ก. มีเงินเหลือเก็บ", "ข. มีหนี้สินเพิ่ม", "ค. มีเงินมากขึ้น"], "a": 1 },
+        { "q": "5. เพราะเหตุใดเราจึงควรทำบัญชีรายรับ – รายจ่าย", "o": ["ก. ทำให้ใช้จ่ายเงินได้เหมาะสม", "ข. ทำให้ใช้เงินได้ไม่จำกัด", "ค. ทำให้ซื้อของเล่นได้เยอะ"], "a": 0 },
+        { "q": "6. รายจ่ายข้อใด <b>เหมาะสม</b> ที่สุดสำหรับนักเรียน", "o": ["ก. ซื้อสมุดเมื่อสมุดหมด", "ข. ซื้อของเล่นทุกวัน", "ค. ซื้อน้ำอัดลมทุกวัน"], "a": 0 },
+        { "q": "7. ข้อใดเป็นประโยชน์ของการออมเงิน", "o": ["ก. มีเงินไว้ใช้ยามจำเป็น", "ข. ทำให้เงินหมดเร็ว", "ค. ทำให้มีหนี้สิน"], "a": 0 },
+        { "q": "8. เงินที่เหลือจากการใช้จ่าย ควรทำอย่างไร", "o": ["ก. หยอดกระปุกออมสิน", "ข. ซื้อขนมให้หมด", "ค. ให้เพื่อนยืมไปเล่นเกม"], "a": 0 },
+        { "q": "9. พ่อเป็นข้าราชการ ได้รับเงินเดือนทุกเดือน รายได้ของพ่อเป็นอย่างไร", "o": ["ก. แน่นอน", "ข. ไม่แน่นอน", "ค. ไม่มีรายได้"], "a": 0, "e": "ได้เงินเท่า ๆ กันทุกเดือน" },
+        { "q": "10. แม่ขายชาไข่มุกหน้าบ้าน รายได้ของแม่เป็นอย่างไร", "o": ["ก. แน่นอนทุกวัน", "ข. ไม่แน่นอน ขึ้นอยู่กับลูกค้า", "ค. ไม่มีรายได้"], "a": 1 },
+        { "q": "11. ปัจจุบันคนส่วนใหญ่ใช้สิ่งใดในการแลกเปลี่ยนสินค้าและบริการ", "o": ["ก. เงิน", "ข. ก้อนหิน", "ค. ใบไม้"], "a": 0 },
+        { "q": "12. ข้อใดเป็นการจ่ายเงินเพื่อซื้อ <b>บริการ</b>", "o": ["ก. ซื้อดินสอ", "ข. จ่ายเงินตัดผม", "ค. ซื้อขนมปัง"], "a": 1, "e": "ตัดผม = บริการ ส่วนดินสอ ขนมปัง = สินค้า" }
+      ]
+    },
+    {
+      "title": "ตอนที่ 2 เหมาะสมหรือไม่เหมาะสม",
+      "dir": "การกระทำนี้เหมาะสมหรือไม่",
+      "opts": ["👍 เหมาะสม", "👎 ไม่เหมาะสม"],
+      "items": [
+        { "q": "1. ได้เงินค่าขนมจากพ่อแม่", "a": 0 },
+        { "q": "2. เก็บเงินที่คนอื่นทำตกไว้ใช้เอง", "a": 1, "e": "เงินที่เก็บได้ไม่ใช่ของเรา ควรคืนเจ้าของหรือให้คุณครู" },
+        { "q": "3. ช่วยแม่ล้างจาน แม่จึงให้เงินรางวัล", "a": 0 },
+        { "q": "4. แอบหยิบเงินในกระเป๋าของพ่อ", "a": 1 },
+        { "q": "5. ซื้อดินสอเมื่อดินสอหมด", "a": 0 },
+        { "q": "6. ซื้อน้ำอัดลมกินทุกวัน", "a": 1 },
+        { "q": "7. ซื้อของเล่นใหม่ ทั้งที่มีแบบเดียวกันอยู่แล้ว", "a": 1 },
+        { "q": "8. ซื้ออาหารกลางวันที่โรงเรียน", "a": 0 }
+      ]
+    },
+    {
+      "title": "ตอนที่ 3 อ่านเรื่องของต้น",
+      "dir": "อ่านเรื่อง แล้วกดเลือกว่าแต่ละข้อเป็นรายได้หรือรายจ่าย เหมาะสมหรือไม่เหมาะสม",
+      "pre": "<div class=\"story\">วันนี้ต้นได้เงินค่าขนมจากแม่ 30 บาท และเมื่อวานต้นช่วยคุณตารดน้ำต้นไม้ คุณตาจึงให้อีก 10 บาท ตอนพักเที่ยงต้นซื้อข้าวผัด 20 บาท และซื้อสมุด 10 บาท หลังเลิกเรียนต้นซื้อการ์ดเกม 15 บาท ทั้งที่มีการ์ดอยู่เต็มกล่องแล้ว ระหว่างนั้นต้นเห็นเงินของเพื่อนวางอยู่บนโต๊ะ 5 บาท จึงหยิบใส่กระเป๋าของตัวเอง</div>",
+      "opts": ["รายได้ ✓ เหมาะสม", "รายได้ ✗ ไม่เหมาะสม", "รายจ่าย ✓ เหมาะสม", "รายจ่าย ✗ ไม่เหมาะสม"],
+      "items": [
+        { "q": "1. ค่าขนมจากแม่ 30 บาท", "a": 0 },
+        { "q": "2. เงินที่คุณตาให้ 10 บาท", "a": 0, "e": "ได้มาเพราะช่วยรดน้ำต้นไม้" },
+        { "q": "3. ซื้อข้าวผัด 20 บาท", "a": 2 },
+        { "q": "4. ซื้อสมุด 10 บาท", "a": 2 },
+        { "q": "5. ซื้อการ์ดเกม 15 บาท", "a": 3, "e": "มีการ์ดอยู่เต็มกล่องแล้ว ไม่จำเป็นต้องซื้อ" },
+        { "q": "6. หยิบเงินของเพื่อน 5 บาท", "a": 1, "e": "ไม่ใช่เงินของเรา ต้องคืนเพื่อน" }
+      ]
+    },
+    {
+      "title": "ตอนที่ 4 บัญชีรายรับ – รายจ่าย",
+      "dir": "พิมพ์ตัวเลขลงในช่องให้ถูกต้อง",
+      "num": true,
+      "fixed": true,
+      "pre": "<table><tr><th colspan=\"4\">บันทึกรายรับ – รายจ่าย ของน้องพลอย</th></tr><tr><th>รายการ</th><th>รายรับ (บาท)</th><th>รายจ่าย (บาท)</th><th>คงเหลือ (บาท)</th></tr><tr><td class=\"l\">แม่ให้เงิน</td><td>60</td><td>–</td><td>60</td></tr><tr><td class=\"l\">ซื้อข้าวกลางวัน</td><td>–</td><td>25</td><td>①</td></tr><tr><td class=\"l\">ซื้อยางลบ</td><td>–</td><td>10</td><td>②</td></tr><tr><td class=\"l\">ยายให้เงิน</td><td>20</td><td>–</td><td>③</td></tr><tr><td class=\"l\">ซื้อขนม</td><td>–</td><td>15</td><td>④</td></tr></table>",
+      "items": [
+        { "q": "① คงเหลือ {} บาท", "a": ["35"], "e": "60 − 25 = 35" },
+        { "q": "② คงเหลือ {} บาท", "a": ["25"], "e": "35 − 10 = 25" },
+        { "q": "③ คงเหลือ {} บาท", "a": ["45"], "e": "25 + 20 = 45 (ได้เงินเพิ่ม ต้องบวก)" },
+        { "q": "④ คงเหลือ {} บาท", "a": ["30"], "e": "45 − 15 = 30" },
+        { "q": "5. น้องพลอยมีรายรับทั้งหมด {} บาท", "a": ["80"], "e": "60 + 20 = 80" },
+        { "q": "6. น้องพลอยมีรายจ่ายทั้งหมด {} บาท", "a": ["50"], "e": "25 + 10 + 15 = 50" },
+        { "q": "7. เงินที่เหลือ น้องพลอยควรทำอย่างไร", "o": ["ก. หยอดกระปุกออมสิน", "ข. ซื้อขนมให้หมด", "ค. ซื้อการ์ดเกม"], "a": 0 }
+      ]
+    },
+    {
+      "title": "ตอนที่ 5 อาชีพในชุมชน",
+      "dir": "อาชีพนี้เป็นอาชีพประเภทใด",
+      "opts": ["🌾 เกษตรกรรม", "🛒 ค้าขาย", "🤝 บริการ"],
+      "items": [
+        { "q": "🌾 1. ชาวนา", "a": 0 },
+        { "q": "🍜 2. แม่ค้าขายก๋วยเตี๋ยว", "a": 1 },
+        { "q": "👩‍🏫 3. ครู", "a": 2 },
+        { "q": "👨‍⚕️ 4. หมอ", "a": 2 },
+        { "q": "🥬 5. ชาวสวนปลูกผัก", "a": 0 },
+        { "q": "🐔 6. คนเลี้ยงไก่", "a": 0 },
+        { "q": "🏪 7. เจ้าของร้านขายของชำ", "a": 1 },
+        { "q": "💈 8. ช่างตัดผม", "a": 2 }
+      ]
+    },
+    {
+      "title": "ตอนที่ 6 สินค้าและบริการ",
+      "dir": "สิ่งนี้เป็นสินค้า หรือบริการ",
+      "opts": ["📦 สินค้า", "🤝 บริการ"],
+      "items": [
+        { "q": "🍞 1. ขนมปัง", "a": 0 },
+        { "q": "💇 2. การตัดผม", "a": 1 },
+        { "q": "☂️ 3. ร่ม", "a": 0 },
+        { "q": "🚌 4. การนั่งรถโดยสาร", "a": 1 },
+        { "q": "🩺 5. การตรวจรักษาโรค", "a": 1 },
+        { "q": "👕 6. เสื้อผ้า", "a": 0 }
+      ]
+    },
+    {
+      "title": "ตอนที่ 7 ศัพท์ภาษาอังกฤษ",
+      "dir": "คำศัพท์นี้แปลว่าอะไร",
+      "items": [
+        { "q": "1. money", "o": ["ซื้อ", "เงิน", "ออม"], "a": 1 },
+        { "q": "2. buy", "o": ["ซื้อ", "ขาย", "เงิน"], "a": 0 },
+        { "q": "3. save", "o": ["ใช้จ่าย", "ซื้อ", "ออม / ประหยัด"], "a": 2 },
+        { "q": "4. farmer", "o": ["ครู", "ชาวนา", "พ่อค้า"], "a": 1 },
+        { "q": "5. merchant", "o": ["พ่อค้า", "ชาวนา", "หมอ"], "a": 0 },
+        { "q": "6. teacher", "o": ["หมอ", "พ่อค้า", "ครู"], "a": 2 }
+      ]
+    }
+  ]
+};
+</script>
+<script>
+(function () {
+  const app = document.getElementById("app");
+  document.title = EXAM.title;
+  const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
+  const norm = v => String(v).replace(/[๐-๙]/g, d => "๐๑๒๓๔๕๖๗๘๙".indexOf(d)).replace(/\s+/g, "").toLowerCase();
+  const PRINT = typeof EXAM_PRINT !== "undefined";
+  if (PRINT) document.body.classList.add("print");
+
+  // [[clock:H:MM]] in any text becomes a drawn analog clock (short blue hour hand, long red minute hand)
+  function clock(h, m) {
+    const R = 50, c = 56, pt = (deg, r) => [c + r * Math.sin(deg * Math.PI / 180), c - r * Math.cos(deg * Math.PI / 180)];
+    let s = `<svg class="clk" viewBox="0 0 112 112" width="104" height="104"><circle cx="${c}" cy="${c}" r="${R}" fill="#fff" stroke="#888" stroke-width="3"/>`;
+    for (let k = 0; k < 60; k++) { const [x1, y1] = pt(k * 6, R - 2), [x2, y2] = pt(k * 6, k % 5 ? R - 5 : R - 8); s += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#999" stroke-width="${k % 5 ? 1 : 2}"/>`; }
+    for (let n = 1; n <= 12; n++) { const [x, y] = pt(n * 30, R - 16); s += `<text x="${x}" y="${y + 4}" font-size="11" text-anchor="middle" fill="#333">${n}</text>`; }
+    const [hx, hy] = pt(((h % 12) + m / 60) * 30, 24), [mx, my] = pt(m * 6, 38);
+    s += `<line x1="${c}" y1="${c}" x2="${mx}" y2="${my}" stroke="#d63b3b" stroke-width="2.5" stroke-linecap="round"/>`;
+    s += `<line x1="${c}" y1="${c}" x2="${hx}" y2="${hy}" stroke="#2f5fc4" stroke-width="4" stroke-linecap="round"/><circle cx="${c}" cy="${c}" r="3" fill="#333"/></svg>`;
+    return s;
+  }
+  const tok = t => String(t).replace(/\[\[clock:(\d+):(\d+)\]\]/g, (_, h, m) => clock(+h, +m));
+  const S = EXAM.sections.map(s => ({ s, max: s.items.reduce((n, it) => n + (Array.isArray(it.a) ? it.a.length : 1), 0), checked: false, score: 0, node: null, recs: [] }));
+
+  const TOTAL = S.reduce((n, x) => n + x.max, 0);
+  app.append(el("h1", "", EXAM.title), el("p", "sub", EXAM.sub || ""),
+    PRINT ? el("div", "info", `<span>ชื่อ ..............................................</span><span>วันที่ ....................</span><span>คะแนน ........ / ${TOTAL}</span>`)
+          : el("p", "how", "กดเลือกคำตอบให้ครบ แล้วกด “ตรวจตอนนี้” เพื่อดูคะแนนแต่ละตอน"));
+  const holder = el("div"); app.append(holder);
+  const msg = el("div", "msg"); app.append(msg);
+
+  const TH = ["ก", "ข", "ค", "ง", "จ"];
+  function shuffle(a) {
+    const r = a.slice();
+    for (let k = r.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [r[k], r[j]] = [r[j], r[k]]; }
+    return r;
+  }
+  // New random order of questions (and of each question's own choices) every time a section is drawn.
+  // Sections marked "fixed" (e.g. the ledger, where order matters) keep their order.
+  function shuffled(s) {
+    const items = s.fixed ? s.items.slice() : shuffle(s.items);
+    return items.map((it, n) => {
+      let q = it.q;
+      if (!s.fixed) q = q.replace(/^((?:\S+\s)?)\d+\.\s+/, "$1").replace(/^/, (n + 1) + ". ");
+      if (Array.isArray(it.a) || !it.o) return Object.assign({}, it, { q });
+      const pref = it.o.every(o => /^[ก-ฮ]\.\s/.test(o));
+      const order = shuffle(it.o.map((_, k) => k));
+      const o = order.map((k, n2) => (pref ? TH[n2] + ". " : "") + it.o[k].replace(/^[ก-ฮ]\.\s*/, ""));
+      return Object.assign({}, it, { q, o, a: order.indexOf(it.a) });
+    });
+  }
+
+  function render(i) {
+    const st = S[i], s = Object.assign({}, st.s, { items: PRINT ? st.s.items : shuffled(st.s) });
+    st.checked = false; st.score = 0; st.recs = [];
+    const box = el("section", "sec");
+    const hd = el("h2", "", `<span>${s.title}</span>`);
+    const badge = el("span", "badge", `${PRINT ? "" : "เต็ม "}${st.max} คะแนน`);
+    hd.append(badge); box.append(hd);
+    if (s.dir) box.append(el("p", "dir", (PRINT && s.pdir) || s.dir));
+    if (s.pre) box.append(el("div", "pre", tok(s.pre)));
+    if (PRINT && s.bank && !s.num) box.append(el("div", "pbank", s.bank.map(b => `<span>${b}</span>`).join("")));
+
+    s.items.forEach(it => {
+      const d = el("div", "it");
+      const rec = { it, d, fields: [], btns: [], choice: null };
+      if (Array.isArray(it.a)) {
+        const q = el("div", "q", tok(it.q).replace(/\{\}/g, '<span class="slot"></span>'));
+        q.querySelectorAll(".slot").forEach(slot => {
+          let f;
+          if (PRINT) {
+            f = el("span", "pblank" + (s.num ? "" : " wide"));
+          } else if (s.num) {
+            f = el("input", "num"); f.type = "text"; f.inputMode = "numeric"; f.autocomplete = "off";
+          } else {
+            f = el("select");
+            f.append(new Option("— เลือก —", ""));
+            (it.bank || s.bank).forEach(b => f.append(new Option(b, b)));
+          }
+          slot.replaceWith(f); rec.fields.push(f);
+        });
+        d.append(q);
+      } else {
+        const opts = it.o || s.opts;
+        const row = el("div", s.opts && !it.o ? "inline" : "");
+        row.append(el("div", "q", tok(it.q)));
+        const wrap = el("div", "opts");
+        opts.forEach((o, k) => {
+          if (PRINT) { wrap.append(el("span", "popt", (/^[ก-ฮ]\.\s/.test(o) ? "" : "○ ") + tok(o))); return; }
+          const b = el("button", "opt", tok(o)); b.type = "button";
+          b.onclick = () => { if (st.checked) return; rec.choice = k; rec.btns.forEach((x, j) => x.classList.toggle("sel", j === k)); };
+          rec.btns.push(b); wrap.append(b);
+        });
+        row.append(wrap); d.append(row);
+      }
+      rec.fb = el("div", "fb"); d.append(rec.fb);
+      st.recs.push(rec); box.append(d);
+    });
+
+    if (PRINT) { if (st.node) st.node.replaceWith(box); else holder.append(box); st.node = box; return; }
+    const acts = el("div", "acts");
+    const bc = el("button", "btn", "ตรวจตอนนี้");
+    bc.onclick = () => { const n = blanks(i); if (n && !confirm(`ยังไม่ได้ตอบอีก ${n} ข้อ จะตรวจเลยไหม?`)) return; check(i); };
+    const br = el("button", "btn ghost", "ทำตอนนี้ใหม่"); br.onclick = () => render(i);
+    acts.append(bc, br); box.append(acts);
+    st.badge = badge; st.bc = bc;
+
+    if (st.node) st.node.replaceWith(box); else holder.append(box);
+    st.node = box;
+    update();
+  }
+
+  function blanks(i) {
+    return S[i].recs.reduce((n, r) => n + (Array.isArray(r.it.a) ? r.fields.filter(f => f.value === "").length : (r.choice == null ? 1 : 0)), 0);
+  }
+
+  function check(i) {
+    const st = S[i];
+    if (st.checked) return;
+    let score = 0;
+    st.recs.forEach(r => {
+      const it = r.it; let html = "";
+      if (Array.isArray(it.a)) {
+        const wrongs = [];
+        r.fields.forEach((f, k) => {
+          const ok = f.value !== "" && norm(f.value) === norm(it.a[k]);
+          f.classList.add(ok ? "right" : "wrong"); f.disabled = true;
+          if (ok) score++; else wrongs.push(it.a[k]);
+        });
+        html = wrongs.length ? `✗ เฉลย: ${it.a.join(" / ")}` : "✓ ถูกต้อง";
+        r.fb.className = "fb " + (wrongs.length ? "no" : "ok");
+      } else {
+        const opts = it.o || st.s.opts;
+        const ok = r.choice === it.a;
+        r.btns.forEach((b, k) => { b.disabled = true; b.classList.remove("sel"); });
+        r.btns[it.a].classList.add("right");
+        if (r.choice != null && !ok) r.btns[r.choice].classList.add("wrong");
+        if (ok) score++;
+        html = ok ? "✓ ถูกต้อง" : (r.choice == null ? "ยังไม่ได้ตอบ · " : "✗ ") + "เฉลย: " + opts[it.a].replace(/<[^>]+>/g, "");
+        r.fb.className = "fb " + (ok ? "ok" : "no");
+      }
+      if (it.e) html += `<span class="e">💡 ${it.e}</span>`;
+      r.fb.innerHTML = html;
+    });
+    st.checked = true; st.score = score;
+    st.badge.textContent = `ได้ ${score} / ${st.max} คะแนน`;
+    st.badge.className = "badge " + (score / st.max >= 0.8 ? "done" : "mid");
+    st.bc.disabled = true; st.bc.style.opacity = .5;
+    update();
+  }
+
+  function update() {
+    const done = S.filter(x => x.checked);
+    const max = S.reduce((n, x) => n + x.max, 0);
+    const got = done.reduce((n, x) => n + x.score, 0);
+    const gotMax = done.reduce((n, x) => n + x.max, 0);
+    document.getElementById("tot").textContent = done.length
+      ? `ตรวจแล้ว ${done.length}/${S.length} ตอน · ได้ ${got}/${gotMax} คะแนน`
+      : `ยังไม่ได้ตรวจ · เต็ม ${max} คะแนน`;
+    if (done.length === S.length) {
+      const p = got / max;
+      const m = p >= .9 ? "เก่งมาก! ⭐⭐⭐" : p >= .7 ? "ดีมาก! ⭐⭐" : p >= .5 ? "พอใช้ ทบทวนข้อที่ผิดอีกนิดนะ ⭐" : "ทบทวนข้อที่ผิด แล้วลองทำใหม่นะ 💪";
+      msg.textContent = `รวม ${got} / ${max} คะแนน — ${m}`;
+    } else msg.textContent = "";
+  }
+
+  if (PRINT) {
+    document.querySelector(".total").remove();
+    S.forEach((_, i) => render(i));
+    app.append(el("p", "score", `รวมคะแนน ........ / ${TOTAL} &nbsp; เก่งมาก! ⭐`));
+    return;
+  }
+  document.getElementById("checkAll").onclick = () => {
+    const n = S.reduce((t, x, i) => t + (x.checked ? 0 : blanks(i)), 0);
+    if (n && !confirm(`ยังไม่ได้ตอบอีก ${n} ข้อ จะตรวจทุกตอนเลยไหม?`)) return;
+    S.forEach((_, i) => check(i));
+  };
+  document.getElementById("resetAll").onclick = () => {
+    if (!confirm("ลบคำตอบทั้งหมดแล้วเริ่มใหม่?")) return; S.forEach((_, i) => render(i)); window.scrollTo({ top: 0, behavior: "smooth" }); };
+  S.forEach((_, i) => render(i));
+})();
+</script>
+</body>
+</html>

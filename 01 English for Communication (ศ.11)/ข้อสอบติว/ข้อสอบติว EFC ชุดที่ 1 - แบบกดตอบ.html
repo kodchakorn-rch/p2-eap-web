@@ -256,18 +256,20 @@ const EXAM = {
   }
   // [[say:English text]] becomes a 🔊 button that reads the text aloud (listening practice).
   // In the printable copy it shows a mark for the parent to read the script from the answer key.
-  const sayBtn = t => PRINT ? `<span class="psay">🔊 แม่อ่านให้ฟัง</span>`
-    : `<button type="button" class="say" data-say="${t.replace(/"/g, "&quot;")}">🔊 ฟัง</button>`;
-  const tok = t => String(t).replace(/\[\[clock:(\d+):(\d+)\]\]/g, (_, h, m) => clock(+h, +m)).replace(/\[\[say:(.+?)\]\]/g, (_, s) => sayBtn(s));
-  let voice = null;
-  const pickVoice = () => { const vs = speechSynthesis.getVoices(); voice = vs.find(v => /^en[-_]US/i.test(v.lang) && /samantha|google|aria|jenny|zira/i.test(v.name)) || vs.find(v => /^en[-_]US/i.test(v.lang)) || vs.find(v => /^en/i.test(v.lang)) || null; };
+  // [[zh:中文]] does the same with a Mandarin voice.
+  const sayBtn = (t, zh) => PRINT ? `<span class="psay">🔊 แม่อ่านให้ฟัง</span>`
+    : `<button type="button" class="say"${zh ? ' data-zh="1"' : ""} data-say="${t.replace(/"/g, "&quot;")}">🔊 ฟัง</button>`;
+  const tok = t => String(t).replace(/\[\[clock:(\d+):(\d+)\]\]/g, (_, h, m) => clock(+h, +m)).replace(/\[\[say:(.+?)\]\]/g, (_, s) => sayBtn(s)).replace(/\[\[zh:(.+?)\]\]/g, (_, s) => sayBtn(s, true));
+  let voice = null, zhVoice = null;
+  const pickVoice = () => { const vs = speechSynthesis.getVoices(); voice = vs.find(v => /^en[-_]US/i.test(v.lang) && /samantha|google|aria|jenny|zira/i.test(v.name)) || vs.find(v => /^en[-_]US/i.test(v.lang)) || vs.find(v => /^en/i.test(v.lang)) || null;
+    zhVoice = vs.find(v => /^zh[-_]CN/i.test(v.lang)) || vs.find(v => /^(zh|cmn)/i.test(v.lang) && !/HK|yue/i.test(v.lang)) || null; };
   if ("speechSynthesis" in window) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
   document.addEventListener("click", e => {
     const b = e.target.closest(".say"); if (!b) return;
     e.preventDefault(); e.stopPropagation();
     if (!("speechSynthesis" in window)) { alert("เครื่องนี้อ่านออกเสียงไม่ได้ ให้คุณแม่อ่านให้ฟังนะ"); return; }
     speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(b.dataset.say); u.lang = "en-US"; u.rate = 0.8; if (voice) u.voice = voice;
+    const u = new SpeechSynthesisUtterance(b.dataset.say); const zh = b.dataset.zh; u.lang = zh ? "zh-CN" : "en-US"; u.rate = zh ? 0.7 : 0.8; const v = zh ? zhVoice : voice; if (v) u.voice = v;
     document.querySelectorAll(".say.on").forEach(x => x.classList.remove("on")); b.classList.add("on");
     u.onend = u.onerror = () => b.classList.remove("on");
     speechSynthesis.speak(u);

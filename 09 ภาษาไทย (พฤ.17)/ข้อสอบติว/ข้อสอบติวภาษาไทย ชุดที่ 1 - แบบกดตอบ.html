@@ -1,0 +1,1041 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ข้อสอบติว</title>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#fff8ee; --card:#ffffff; --ink:#1d2433; --muted:#6b7280; --line:#e7e0d4; --acc:#3b6fd8; --sel:#e6eeff;
+          --ok:#1f8a5b; --okbg:#e2f6eb; --no:#d63b3b; --nobg:#fde8e8; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:"Sarabun",Tahoma,sans-serif; font-size:19px; line-height:1.55; }
+  .wrap { max-width:820px; margin:0 auto; padding:16px 16px 24px; }
+  h1 { font-size:26px; text-align:center; margin:8px 0 2px; }
+  .sub { text-align:center; color:var(--muted); margin:0 0 6px; }
+  .how { text-align:center; font-size:16px; color:var(--muted); margin:0 0 12px; }
+  .sec { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:16px; margin:14px 0; }
+  .sec h2 { display:flex; justify-content:space-between; align-items:center; gap:10px; margin:0 0 4px; font-size:21px; }
+  .badge { font-size:16px; font-weight:600; border-radius:999px; padding:2px 12px; background:var(--bg); border:1px solid var(--line); white-space:nowrap; }
+  .badge.done { background:var(--okbg); color:var(--ok); border-color:transparent; }
+  .badge.mid { background:#fff1db; color:#b45309; border-color:transparent; }
+  .dir { color:var(--muted); margin:0 0 10px; font-size:17px; }
+  .pre { margin:0 0 10px; }
+  .story { border:2px dashed var(--line); border-radius:12px; padding:10px 14px; text-indent:2em; }
+  .pre table { border-collapse:collapse; width:100%; }
+  .pre th, .pre td { border:1px solid #c9c2b6; padding:6px 8px; text-align:center; }
+  .pre th { background:#f6f2ea; }
+  .pre td.l { text-align:left; }
+  .it { padding:10px 0; border-top:1px solid var(--line); }
+  .it:first-of-type { border-top:0; }
+  .q { margin-bottom:6px; }
+  .inline { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:6px 12px; }
+  .inline .q { margin:0; }
+  .opts { display:flex; flex-wrap:wrap; gap:8px; }
+  .opt { font:inherit; font-size:17px; border:2px solid var(--line); background:#fff; border-radius:12px; padding:6px 14px; min-height:44px; cursor:pointer; color:inherit; text-align:left; }
+  .opt:hover:not(:disabled) { border-color:var(--acc); }
+  .opt.sel { border-color:var(--acc); background:var(--sel); font-weight:600; }
+  .opt.right { border-color:var(--ok); background:var(--okbg); font-weight:600; }
+  .opt.wrong { border-color:var(--no); background:var(--nobg); text-decoration:line-through; }
+  .opt:disabled { cursor:default; }
+  select, input.num { font:inherit; font-size:17px; border:2px solid var(--line); border-radius:10px; padding:4px 8px; background:#fff; color:inherit; max-width:100%; margin:2px 0; }
+  input.num { width:84px; text-align:center; }
+  select.right, input.right { border-color:var(--ok); background:var(--okbg); }
+  select.wrong, input.wrong { border-color:var(--no); background:var(--nobg); }
+  .fb { font-size:16px; margin-top:6px; }
+  .fb.ok { color:var(--ok); }
+  .fb.no { color:var(--no); }
+  .fb .e { color:var(--muted); display:block; }
+  .acts { display:flex; gap:10px; margin-top:12px; flex-wrap:wrap; }
+  .btn { font:inherit; font-size:17px; font-weight:600; border-radius:12px; padding:8px 18px; cursor:pointer; border:2px solid var(--acc); background:var(--acc); color:#fff; }
+  .btn.ghost { background:#fff; color:var(--acc); }
+  .total { position:sticky; bottom:0; background:var(--card); border-top:1px solid var(--line); padding:10px 16px; box-shadow:0 -4px 16px rgba(0,0,0,.06); }
+  .total .in { max-width:820px; margin:0 auto; display:flex; gap:10px; align-items:center; justify-content:space-between; flex-wrap:wrap; }
+  .big { font-size:20px; font-weight:700; }
+  .msg { text-align:center; font-size:24px; font-weight:700; margin:18px 0 6px; }
+  .clk { display:inline-block; vertical-align:middle; margin:2px 6px; }
+  .cal { border-collapse:collapse; margin:0 auto; }
+  .cal th, .cal td { border:1px solid #c9c2b6; padding:4px 8px; text-align:center; min-width:38px; }
+  .cal caption { font-weight:700; padding:4px; }
+  .cal .sun { color:#d63b3b; }
+  .say { font:inherit; font-size:17px; font-weight:600; border:2px solid #f0a020; background:#fff6e0; color:#8a5300; border-radius:999px; padding:4px 14px; min-height:40px; cursor:pointer; margin:0 6px 0 0; }
+  .say.on { background:#f0a020; color:#fff; }
+  .psay { font-size:15px; border:1.5px solid #888; border-radius:999px; padding:0 10px; margin-right:6px; }
+  .emo { font-size:34px; line-height:1; vertical-align:middle; }
+  .map { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; text-align:center; font-weight:600; }
+  .map div { border:2px solid #c9c2b6; border-radius:10px; padding:8px 4px; background:#fff; }
+  .map .hall { grid-column:1/-1; border:0; background:#f1ece2; color:#8a7f6e; font-weight:400; padding:4px; }
+  /* printable mode */
+  body.print { background:#fff; }
+  body.print .sec { border:0; border-radius:0; padding:0; margin:18px 0; }
+  body.print .sec h2 { background:#eef3ff; border-left:6px solid #3b6fd8; padding:4px 10px; }
+  body.print .badge { background:none; border:0; }
+  body.print .dir { color:#111; font-weight:600; }
+  body.print .it { border-top:0; padding:6px 0; break-inside:avoid; }
+  .info { display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; border-bottom:2px dashed #555; padding-bottom:10px; margin:8px 0 6px; }
+  .pblank { display:inline-block; min-width:60px; border-bottom:1.5px dotted #333; margin:0 4px; height:1.2em; vertical-align:bottom; }
+  .pblank.wide { min-width:150px; }
+  .pchoice { font-weight:600; margin:0 4px; white-space:nowrap; }
+  .popt { margin-right:22px; }
+  .pbank { display:flex; flex-wrap:wrap; gap:10px; border:2px solid #444; border-radius:10px; padding:8px; margin-bottom:8px; justify-content:center; }
+  .pbank span { border:1.5px solid #888; border-radius:8px; padding:2px 12px; }
+  .score { text-align:right; font-weight:600; margin-top:18px; }
+  @page { size:A4; margin:14mm; }
+  @media print { .acts, .total { display:none; } body { font-size:18px; } .wrap { padding:0; } }
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<div class="total"><div class="in">
+  <span class="big" id="tot"></span>
+  <span class="acts" style="margin:0">
+    <button class="btn" id="checkAll">ตรวจทุกตอน</button>
+    <button class="btn ghost" id="resetAll">เริ่มใหม่ทั้งหมด</button>
+  </span>
+</div></div>
+<script>
+
+const EXAM = {
+  "title": "ข้อสอบติวภาษาไทย ชุดที่ 1",
+  "sub": "ป.2 EAP · กลางภาค 2/2569 · การผันอักษร คำควบกล้ำ อักษรนำ · กาดำ สักวา · ภาษาพาทีบทที่ 7–9 · เต็ม 77 คะแนน",
+  "print": true,
+  "sections": [
+    {
+      "title": "ตอนที่ 1 อักษร 3 หมู่",
+      "dir": "พยัญชนะต้นของคำนี้เป็นอักษรหมู่ใด",
+      "opts": [
+        "🔺 อักษรสูง",
+        "🟢 อักษรกลาง",
+        "🔻 อักษรต่ำ"
+      ],
+      "items": [
+        {
+          "q": "1. ผัก",
+          "a": 0,
+          "e": "ผ เป็นอักษรสูง"
+        },
+        {
+          "q": "2. ไก่",
+          "a": 1
+        },
+        {
+          "q": "3. ช้าง",
+          "a": 2
+        },
+        {
+          "q": "4. ฝน",
+          "a": 0
+        },
+        {
+          "q": "5. ปู",
+          "a": 1
+        },
+        {
+          "q": "6. นก",
+          "a": 2
+        },
+        {
+          "q": "7. ถุง",
+          "a": 0,
+          "e": "ถ เป็นอักษรสูง (ผ ฝ ถ ข ฉ ฐ ส ศ ษ ห)"
+        },
+        {
+          "q": "8. ดาว",
+          "a": 1,
+          "e": "อักษรกลาง: ก จ ด ต บ ป อ (ฎ ฏ)"
+        },
+        {
+          "q": "9. ฟ้า",
+          "a": 2,
+          "e": "ฟ เป็นอักษรต่ำ (ระวังสับสนกับ ฝ ที่เป็นอักษรสูง)"
+        }
+      ]
+    },
+    {
+      "title": "ตอนที่ 2 เสียงวรรณยุกต์",
+      "dir": "คำนี้มีเสียงวรรณยุกต์ใด (อ่านออกเสียงช้า ๆ แล้วฟังเสียง)",
+      "items": [
+        {
+          "q": "1. ปู (สัตว์มีก้าม)",
+          "o": [
+            "สามัญ",
+            "เอก",
+            "จัตวา"
+          ],
+          "a": 0
+        },
+        {
+          "q": "2. ไก่ (สัตว์ปีก)",
+          "o": [
+            "สามัญ",
+            "เอก",
+            "โท"
+          ],
+          "a": 1
+        },
+        {
+          "q": "3. แม่",
+          "o": [
+            "เอก",
+            "ตรี",
+            "โท"
+          ],
+          "a": 2,
+          "e": "ม เป็นอักษรต่ำ + ไม้เอก = เสียงโท"
+        },
+        {
+          "q": "4. พ่อ",
+          "o": [
+            "โท",
+            "เอก",
+            "ตรี"
+          ],
+          "a": 0,
+          "e": "พ เป็นอักษรต่ำ + ไม้เอก = เสียงโท"
+        },
+        {
+          "q": "5. ม้า",
+          "o": [
+            "โท",
+            "ตรี",
+            "จัตวา"
+          ],
+          "a": 1,
+          "e": "อักษรต่ำ + ไม้โท = เสียงตรี"
+        },
+        {
+          "q": "6. หนู",
+          "o": [
+            "สามัญ",
+            "ตรี",
+            "จัตวา"
+          ],
+          "a": 2,
+          "e": "ห นำ น ออกเสียงเหมือนอักษรสูง ไม่มีรูปวรรณยุกต์ = เสียงจัตวา"
+        },
+        {
+          "q": "7. ข้าว",
+          "o": [
+            "โท",
+            "เอก",
+            "ตรี"
+          ],
+          "a": 0,
+          "e": "ข อักษรสูง + ไม้โท = เสียงโท"
+        },
+        {
+          "q": "8. น้ำ",
+          "o": [
+            "โท",
+            "ตรี",
+            "จัตวา"
+          ],
+          "a": 1
+        },
+        {
+          "q": "9. เสือ",
+          "o": [
+            "สามัญ",
+            "เอก",
+            "จัตวา"
+          ],
+          "a": 2,
+          "e": "อักษรสูงไม่มีรูปวรรณยุกต์ = เสียงจัตวา"
+        },
+        {
+          "q": "10. ผึ้ง",
+          "o": [
+            "โท",
+            "เอก",
+            "ตรี"
+          ],
+          "a": 0
+        }
+      ]
+    },
+    {
+      "title": "ตอนที่ 3 เลือกคำให้ถูกเสียงวรรณยุกต์",
+      "dir": "เลือกคำที่ทำให้ประโยคมีความหมายถูกต้อง",
+      "pdir": "เขียนคำที่ถูกต้องลงในช่องว่าง (เลือกจากในวงเล็บ)",
+      "items": [
+        {
+          "q": "1. แม่ซื้อ {} ตัวใหม่ให้ฉัน",
+          "a": [
+            "เสื้อ"
+          ],
+          "c": [
+            [
+              "เสือ",
+              "เสื่อ",
+              "เสื้อ"
+            ]
+          ]
+        },
+        {
+          "q": "2. ยายปู {} นั่งเล่นที่ลานบ้าน",
+          "a": [
+            "เสื่อ"
+          ],
+          "c": [
+            [
+              "เสือ",
+              "เสื่อ",
+              "เสื้อ"
+            ]
+          ]
+        },
+        {
+          "q": "3. {} เป็นสัตว์ป่าที่ดุร้าย",
+          "a": [
+            "เสือ"
+          ],
+          "c": [
+            [
+              "เสือ",
+              "เสื่อ",
+              "เสื้อ"
+            ]
+          ]
+        },
+        {
+          "q": "4. {} พาฉันไปตลาด",
+          "a": [
+            "ป้า"
+          ],
+          "c": [
+            [
+              "ปา",
+              "ป่า",
+              "ป้า"
+            ]
+          ]
+        },
+        {
+          "q": "5. ใน {} มีต้นไม้ใหญ่มากมาย",
+          "a": [
+            "ป่า"
+          ],
+          "c": [
+            [
+              "ปา",
+              "ป่า",
+              "ป้า"
+            ]
+          ]
+        },
+        {
+          "q": "6. ห้ามขว้าง {} สิ่งของใส่เพื่อน",
+          "a": [
+            "ปา"
+          ],
+          "c": [
+            [
+              "ปา",
+              "ป่า",
+              "ป้า"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "ตอนที่ 4 ใช่คำควบกล้ำไหม",
+      "dir": "คำควบกล้ำคือพยัญชนะต้น 2 ตัวที่มี ร ล ว ตามหลัง แล้วอ่านเป็นพยางค์เดียว",
+      "opts": [
+        "✅ เป็นคำควบกล้ำ",
+        "❌ ไม่ใช่คำควบกล้ำ"
+      ],
+      "items": [
+        {
+          "q": "1. ปลา",
+          "a": 0
+        },
+        {
+          "q": "2. ตลาด",
+          "a": 1,
+          "e": "อ่านว่า ตะ-หลาด เป็นคำที่มีอักษรนำ ไม่ใช่คำควบกล้ำ"
+        },
+        {
+          "q": "3. กลอง",
+          "a": 0
+        },
+        {
+          "q": "4. สลัด",
+          "a": 1,
+          "e": "อ่านว่า สะ-หลัด แยกเป็น 2 พยางค์"
+        },
+        {
+          "q": "5. ครู",
+          "a": 0
+        },
+        {
+          "q": "6. ผลัด",
+          "a": 0,
+          "e": "อ่านว่า ผลัด ออกเสียง ผ กับ ล พร้อมกันในพยางค์เดียว"
+        },
+        {
+          "q": "7. ขวด",
+          "a": 0,
+          "e": "ข ควบกับ ว"
+        },
+        {
+          "q": "8. สลาย",
+          "a": 1,
+          "e": "อ่านว่า สะ-หลาย"
+        }
+      ]
+    },
+    {
+      "title": "ตอนที่ 5 ควบกล้ำแท้ หรือ ไม่แท้",
+      "dir": "ควบแท้ = ออกเสียงพยัญชนะทั้ง 2 ตัว · ควบไม่แท้ = ออกเสียงตัวแรกตัวเดียว หรือ ทร ออกเสียงเป็น ซ",
+      "opts": [
+        "🤝 ควบกล้ำแท้",
+        "🙈 ควบกล้ำไม่แท้"
+      ],
+      "items": [
+        {
+          "q": "1. กราบ",
+          "a": 0
+        },
+        {
+          "q": "2. ทราย",
+          "a": 1,
+          "e": "ทร ออกเสียงเป็น ซ อ่านว่า ซาย"
+        },
+        {
+          "q": "3. จริง",
+          "a": 1,
+          "e": "ออกเสียง จ ตัวเดียว อ่านว่า จิง"
+        },
+        {
+          "q": "4. ปลูก",
+          "a": 0
+        },
+        {
+          "q": "5. สร้าง",
+          "a": 1,
+          "e": "ออกเสียง ส ตัวเดียว อ่านว่า ซ่าง"
+        },
+        {
+          "q": "6. ความ",
+          "a": 0
+        },
+        {
+          "q": "7. เศร้า",
+          "a": 1,
+          "e": "อ่านว่า เส้า"
+        },
+        {
+          "q": "8. แปรง",
+          "a": 0
+        }
+      ]
+    },
+    {
+      "title": "ตอนที่ 6 คำที่มีอักษรนำ",
+      "dir": "กดเลือกคำตอบที่ถูกต้อง",
+      "items": [
+        {
+          "q": "1. คำใดมีอักษรนำ (ห นำ)",
+          "o": [
+            "หาง",
+            "หมู",
+            "ห่าน"
+          ],
+          "a": 1,
+          "e": "ห นำ ม อ่านว่า หมู (ห ไม่ออกเสียง)"
+        },
+        {
+          "q": "2. คำใดมีอักษรนำ (อ นำ ย)",
+          "o": [
+            "อ่าน",
+            "อาบ",
+            "อยาก"
+          ],
+          "a": 2,
+          "e": "อ นำ ย มี 4 คำ: อย่า อยู่ อย่าง อยาก"
+        },
+        {
+          "q": "3. คำใดเป็นอักษรนำที่อ่าน 2 พยางค์",
+          "o": [
+            "ตลก",
+            "ตก",
+            "ตา"
+          ],
+          "a": 0,
+          "e": "ตลก อ่านว่า ตะ-หลก"
+        },
+        {
+          "q": "4. คำว่า ฉลาด อ่านอย่างไร",
+          "o": [
+            "ฉลาด (ควบกล้ำ)",
+            "ฉะ-หลาด",
+            "ฉา-ลาด"
+          ],
+          "a": 1
+        },
+        {
+          "q": "5. คำใดมีอักษรนำ",
+          "o": [
+            "ขา",
+            "ไข่",
+            "ขนม"
+          ],
+          "a": 2,
+          "e": "ขนม อ่านว่า ขะ-หนม"
+        },
+        {
+          "q": "6. ข้อใดเป็นคำที่มีอักษรนำ",
+          "o": [
+            "ถนน",
+            "ถุง",
+            "ถาม"
+          ],
+          "a": 0,
+          "e": "ถนน อ่านว่า ถะ-หนน"
+        },
+        {
+          "q": "7. “พ่ออ่าน____ยาที่ขวดก่อนใช้ยา” คำใดเหมาะสม",
+          "o": [
+            "ผลิต",
+            "ฉลาก",
+            "หนังสือ"
+          ],
+          "a": 1,
+          "e": "ฉลาก คือกระดาษบอกรายละเอียดที่ติดบนขวด"
+        },
+        {
+          "q": "8. ข้อใดสะกดถูกต้อง",
+          "o": [
+            "ไฟใหม้",
+            "ไฟไม้",
+            "ไฟไหม้"
+          ],
+          "a": 2
+        },
+        {
+          "q": "9. คำว่า นอนหลับ ข้อใดเขียนถูก",
+          "o": [
+            "นอนหลับ",
+            "นอนหลัป",
+            "นอนลับ"
+          ],
+          "a": 0
+        },
+        {
+          "q": "10. ข้อใดสะกดถูกต้องทั้ง 2 คำ",
+          "o": [
+            "หยดน้ำ อดหยาก",
+            "หยดน้ำ อดอยาก",
+            "ยดน้ำ อดอยาก"
+          ],
+          "a": 1
+        }
+      ]
+    },
+    {
+      "title": "ตอนที่ 7 บทอาขยาน กาดำ และ สักวา",
+      "dir": "เลือกคำที่หายไปในบทอาขยาน",
+      "pdir": "เติมคำที่หายไปในบทอาขยาน (เลือกจากในวงเล็บ)",
+      "fixed": true,
+      "items": [
+        {
+          "q": "1. กาเอ๋ยกาดำ รู้จำรู้จักรักเพื่อน · ได้เหยื่อ {} ไม่แชเชือน",
+          "a": [
+            "เผื่อแผ่"
+          ],
+          "c": [
+            [
+              "เผื่อแผ่",
+              "แบ่งปัน",
+              "เอื้อเฟื้อ"
+            ]
+          ]
+        },
+        {
+          "q": "2. รีบเตือนพวกพ้องร้องเรียกมา · {} รุมล้อมพร้อมพรัก",
+          "a": [
+            "เกลื่อนกลุ้ม"
+          ],
+          "c": [
+            [
+              "เกลื่อนกลุ้ม",
+              "เกลื่อนกลาด",
+              "มากมาย"
+            ]
+          ]
+        },
+        {
+          "q": "3. การเผื่อแผ่แน่ะพ่อหนูจงดูกา · มันโอบ {} รักดีนักเอย",
+          "a": [
+            "อารี"
+          ],
+          "c": [
+            [
+              "อารี",
+              "อาทร",
+              "อารมณ์"
+            ]
+          ]
+        },
+        {
+          "q": "4. สักวาหวานอื่นมี {}",
+          "a": [
+            "หมื่นแสน"
+          ],
+          "c": [
+            [
+              "หมื่นแสน",
+              "ร้อยพัน",
+              "มากมาย"
+            ]
+          ]
+        },
+        {
+          "q": "5. ไม่เหมือนแม้น {} ที่หวานหอม",
+          "a": [
+            "พจมาน"
+          ],
+          "c": [
+            [
+              "พจมาน",
+              "น้ำผึ้ง",
+              "ดอกไม้"
+            ]
+          ]
+        },
+        {
+          "q": "6. กลิ่น {} เปรียบดวงพวงพยอม",
+          "a": [
+            "ประเทียบ"
+          ],
+          "c": [
+            [
+              "ประเทียบ",
+              "ประทับ",
+              "ประเสริฐ"
+            ]
+          ]
+        },
+        {
+          "q": "7. ดังดูดดื่ม {} ต้องเข็ดขม",
+          "a": [
+            "บอระเพ็ด"
+          ],
+          "c": [
+            [
+              "บอระเพ็ด",
+              "มะระ",
+              "สะเดา"
+            ]
+          ]
+        },
+        {
+          "q": "8. ผู้ดีไพร่ไม่ประกอบชอบอารมณ์ · ใครฟังลมเมินหน้า {} เอย",
+          "a": [
+            "ระอา"
+          ],
+          "c": [
+            [
+              "ระอา",
+              "ระรื่น",
+              "รำคาญ"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "ตอนที่ 8 ความหมายและข้อคิดจากวรรณคดีลำนำ",
+      "dir": "กดเลือกคำตอบที่ถูกต้อง",
+      "items": [
+        {
+          "q": "1. บทอาขยาน กาดำ สอนให้เรามีนิสัยอย่างไร",
+          "o": [
+            "ขยันเรียน",
+            "ประหยัดเงิน",
+            "เผื่อแผ่ รักเพื่อน"
+          ],
+          "a": 2,
+          "e": "กาได้อาหารแล้วรีบเรียกเพื่อนมากินด้วย"
+        },
+        {
+          "q": "2. บทสักวาสอนเรื่องใด",
+          "o": [
+            "พูดจาไพเราะ คนจะชอบ",
+            "ร้องเพลงให้เพราะ",
+            "กินอาหารที่มีประโยชน์"
+          ],
+          "a": 0,
+          "e": "พูดหยาบเหมือนกินบอระเพ็ดที่ขม ใคร ๆ ก็ไม่อยากฟัง"
+        },
+        {
+          "q": "3. คำว่า “แชเชือน” หมายความว่าอย่างไร",
+          "o": [
+            "ร้องเสียงดัง",
+            "ชักช้า มัวแต่ทำอย่างอื่น",
+            "บินสูง"
+          ],
+          "a": 1
+        },
+        {
+          "q": "4. คำว่า “พจมาน” หมายถึงอะไร",
+          "o": [
+            "ขนมหวาน",
+            "ดอกไม้หอม",
+            "ถ้อยคำ คำพูด"
+          ],
+          "a": 2
+        },
+        {
+          "q": "5. ลุงตลับในเรื่อง รื่นรสสักวา สานอะไรขาย",
+          "o": [
+            "ตะกร้าและกระบุง",
+            "หมวกและพัด",
+            "เสื่อและหมอน"
+          ],
+          "a": 0
+        },
+        {
+          "q": "6. แต่ก่อนคนร้องสักวากันเมื่อใด",
+          "o": [
+            "ร้องตอนเข้านอน",
+            "ลอยเรือร้องโต้ตอบกันเวลามีงานรื่นเริง",
+            "ร้องตอนทำนา"
+          ],
+          "a": 1
+        }
+      ]
+    },
+    {
+      "title": "ตอนที่ 9 ภาษาพาทีบทที่ 7–9",
+      "dir": "กดเลือกคำตอบที่ถูกต้อง",
+      "items": [
+        {
+          "q": "1. ภูผา น้ำใส พี่ส้มป่อย โหม่ง และน้องข้าวเม่า สนิทกันเพราะอะไร",
+          "o": [
+            "เป็นญาติกัน",
+            "นั่งรถคันเดียวกัน",
+            "บ้านอยู่ใกล้ ๆ กัน"
+          ],
+          "a": 2
+        },
+        {
+          "q": "2. พี่ส้มป่อยทำรุ้งได้อย่างไร",
+          "o": [
+            "หันหลังให้ดวงอาทิตย์ แล้วฉีดน้ำเป็นฝอย",
+            "หันหน้าเข้าหาดวงอาทิตย์ แล้วเทน้ำ",
+            "ฉีดน้ำในห้องมืด"
+          ],
+          "a": 0
+        },
+        {
+          "q": "3. พี่ส้มป่อยรู้วิธีทำรุ้งได้อย่างไร",
+          "o": [
+            "ดูการ์ตูน",
+            "อ่านหนังสือ แล้วทดลองทำเอง",
+            "เดาเอา"
+          ],
+          "a": 1,
+          "e": "อยากรู้ก็หาหนังสือมาอ่าน แล้วทดลองทำด้วยตัวเอง"
+        },
+        {
+          "q": "4. พี่ส้มป่อยเตือนว่าไม่ควรฉีดน้ำเล่นทั้งวัน เพราะอะไร",
+          "o": [
+            "จะเป็นหวัด",
+            "รุ้งจะหายไป",
+            "ไม่ประหยัดน้ำ"
+          ],
+          "a": 2
+        },
+        {
+          "q": "5. น้ำมะนาวเปรี้ยวกลายเป็นน้ำมะนาวหวานเพราะใส่อะไร",
+          "o": [
+            "น้ำเชื่อมและเกลือนิดหน่อย",
+            "น้ำปลา",
+            "นมสด"
+          ],
+          "a": 0
+        },
+        {
+          "q": "6. ครูกิตติพานักเรียนไปดูสารคดีที่ไหน",
+          "o": [
+            "สนามเด็กเล่น",
+            "ห้องสมุด",
+            "โรงอาหาร"
+          ],
+          "a": 1
+        },
+        {
+          "q": "7. หมีขั้วโลกในสารคดีเดือดร้อนเพราะอะไร",
+          "o": [
+            "ไม่มีปลากิน",
+            "อากาศหนาวเกินไป",
+            "ภูเขาน้ำแข็งละลาย"
+          ],
+          "a": 2
+        },
+        {
+          "q": "8. ข้อใดเป็นต้นเหตุที่ทำให้โลกร้อน",
+          "o": [
+            "ก๊าซพิษจากการเผาขยะ โรงงาน และท่อไอเสีย",
+            "การปลูกต้นไม้",
+            "การปิดไฟเมื่อไม่ใช้"
+          ],
+          "a": 0
+        },
+        {
+          "q": "9. ข้อใดช่วยลดโลกร้อนได้",
+          "o": [
+            "เปิดน้ำทิ้งไว้ตอนแปรงฟัน",
+            "ใช้ถุงผ้าแทนถุงพลาสติก",
+            "เผาขยะ"
+          ],
+          "a": 1
+        },
+        {
+          "q": "10. ในเรื่อง รักพ่อ รักแม่ อะไรที่พ่อดึงออกมาแล้วกลายเป็นหนู",
+          "o": [
+            "ผ้าขาวม้า",
+            "ถุงข้าว",
+            "จุกข้าวหลาม"
+          ],
+          "a": 2
+        },
+        {
+          "q": "11. รัชกาลที่ ๙ ให้ชาวเขาปลูกอะไรแทนการปลูกฝิ่น",
+          "o": [
+            "พืชเมืองหนาว",
+            "ยางพารา",
+            "ข้าวเหนียว"
+          ],
+          "a": 0
+        },
+        {
+          "q": "12. รัชกาลที่ ๙ ทรงคิดค้นอะไรเพื่อใช้แทนน้ำมันที่ราคาแพง",
+          "o": [
+            "ฝนหลวง",
+            "พลังงานก๊าซจากพืช",
+            "เขื่อน"
+          ],
+          "a": 1,
+          "e": "ส่วนฝนหลวง (ฝนเทียม) ทำให้ชาวนาชาวไร่มีน้ำใช้"
+        }
+      ]
+    }
+  ]
+};
+</script>
+<script>
+(function () {
+  const app = document.getElementById("app");
+  document.title = EXAM.title;
+  const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
+  const norm = v => String(v).replace(/[๐-๙]/g, d => "๐๑๒๓๔๕๖๗๘๙".indexOf(d)).replace(/\s+/g, "").toLowerCase();
+  const PRINT = typeof EXAM_PRINT !== "undefined";
+  if (PRINT) document.body.classList.add("print");
+
+  // [[clock:H:MM]] in any text becomes a drawn analog clock (short blue hour hand, long red minute hand)
+  function clock(h, m) {
+    const R = 50, c = 56, pt = (deg, r) => [c + r * Math.sin(deg * Math.PI / 180), c - r * Math.cos(deg * Math.PI / 180)];
+    let s = `<svg class="clk" viewBox="0 0 112 112" width="104" height="104"><circle cx="${c}" cy="${c}" r="${R}" fill="#fff" stroke="#888" stroke-width="3"/>`;
+    for (let k = 0; k < 60; k++) { const [x1, y1] = pt(k * 6, R - 2), [x2, y2] = pt(k * 6, k % 5 ? R - 5 : R - 8); s += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#999" stroke-width="${k % 5 ? 1 : 2}"/>`; }
+    for (let n = 1; n <= 12; n++) { const [x, y] = pt(n * 30, R - 16); s += `<text x="${x}" y="${y + 4}" font-size="11" text-anchor="middle" fill="#333">${n}</text>`; }
+    const [hx, hy] = pt(((h % 12) + m / 60) * 30, 24), [mx, my] = pt(m * 6, 38);
+    s += `<line x1="${c}" y1="${c}" x2="${mx}" y2="${my}" stroke="#d63b3b" stroke-width="2.5" stroke-linecap="round"/>`;
+    s += `<line x1="${c}" y1="${c}" x2="${hx}" y2="${hy}" stroke="#2f5fc4" stroke-width="4" stroke-linecap="round"/><circle cx="${c}" cy="${c}" r="3" fill="#333"/></svg>`;
+    return s;
+  }
+  // [[say:English text]] becomes a 🔊 button that reads the text aloud (listening practice).
+  // In the printable copy it shows a mark for the parent to read the script from the answer key.
+  // [[zh:中文]] does the same with a Mandarin voice.
+  const sayBtn = (t, zh) => PRINT ? `<span class="psay">🔊 แม่อ่านให้ฟัง</span>`
+    : `<button type="button" class="say"${zh ? ' data-zh="1"' : ""} data-say="${t.replace(/"/g, "&quot;")}">🔊 ฟัง</button>`;
+  const tok = t => String(t).replace(/\[\[clock:(\d+):(\d+)\]\]/g, (_, h, m) => clock(+h, +m)).replace(/\[\[say:(.+?)\]\]/g, (_, s) => sayBtn(s)).replace(/\[\[zh:(.+?)\]\]/g, (_, s) => sayBtn(s, true));
+  let voice = null, zhVoice = null;
+  const pickVoice = () => { const vs = speechSynthesis.getVoices(); voice = vs.find(v => /^en[-_]US/i.test(v.lang) && /samantha|google|aria|jenny|zira/i.test(v.name)) || vs.find(v => /^en[-_]US/i.test(v.lang)) || vs.find(v => /^en/i.test(v.lang)) || null;
+    zhVoice = vs.find(v => /^zh[-_]CN/i.test(v.lang)) || vs.find(v => /^(zh|cmn)/i.test(v.lang) && !/HK|yue/i.test(v.lang)) || null; };
+  if ("speechSynthesis" in window) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
+  document.addEventListener("click", e => {
+    const b = e.target.closest(".say"); if (!b) return;
+    e.preventDefault(); e.stopPropagation();
+    if (!("speechSynthesis" in window)) { alert("เครื่องนี้อ่านออกเสียงไม่ได้ ให้คุณแม่อ่านให้ฟังนะ"); return; }
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(b.dataset.say); const zh = b.dataset.zh; u.lang = zh ? "zh-CN" : "en-US"; u.rate = zh ? 0.7 : 0.8; const v = zh ? zhVoice : voice; if (v) u.voice = v;
+    document.querySelectorAll(".say.on").forEach(x => x.classList.remove("on")); b.classList.add("on");
+    u.onend = u.onerror = () => b.classList.remove("on");
+    speechSynthesis.speak(u);
+  }, true);
+  const S = EXAM.sections.map(s => ({ s, max: s.items.reduce((n, it) => n + (Array.isArray(it.a) ? it.a.length : 1), 0), checked: false, score: 0, node: null, recs: [] }));
+
+  const TOTAL = S.reduce((n, x) => n + x.max, 0);
+  app.append(el("h1", "", EXAM.title), el("p", "sub", EXAM.sub || ""),
+    PRINT ? el("div", "info", `<span>ชื่อ ..............................................</span><span>วันที่ ....................</span><span>คะแนน ........ / ${TOTAL}</span>`)
+          : el("p", "how", "กดเลือกคำตอบให้ครบ แล้วกด “ตรวจตอนนี้” เพื่อดูคะแนนแต่ละตอน"));
+  const holder = el("div"); app.append(holder);
+  const msg = el("div", "msg"); app.append(msg);
+
+  const TH = ["ก", "ข", "ค", "ง", "จ"];
+  function shuffle(a) {
+    const r = a.slice();
+    for (let k = r.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [r[k], r[j]] = [r[j], r[k]]; }
+    return r;
+  }
+  // New random order of questions (and of each question's own choices) every time a section is drawn.
+  // Sections marked "fixed" (e.g. the ledger, where order matters) keep their order.
+  function shuffled(s) {
+    const items = s.fixed ? s.items.slice() : shuffle(s.items);
+    return items.map((it, n) => {
+      let q = it.q;
+      if (!s.fixed) q = q.replace(/^((?:\S+\s)?)\d+\.\s+/, "$1").replace(/^/, (n + 1) + ". ");
+      if (Array.isArray(it.a) || !it.o) return Object.assign({}, it, { q });
+      const pref = it.o.every(o => /^[ก-ฮ]\.\s/.test(o));
+      const order = shuffle(it.o.map((_, k) => k));
+      const o = order.map((k, n2) => (pref ? TH[n2] + ". " : "") + it.o[k].replace(/^[ก-ฮ]\.\s*/, ""));
+      return Object.assign({}, it, { q, o, a: order.indexOf(it.a) });
+    });
+  }
+
+  function render(i) {
+    const st = S[i], s = Object.assign({}, st.s, { items: PRINT ? st.s.items : shuffled(st.s) });
+    st.checked = false; st.score = 0; st.recs = [];
+    const box = el("section", "sec");
+    const hd = el("h2", "", `<span>${s.title}</span>`);
+    const badge = el("span", "badge", `${PRINT ? "" : "เต็ม "}${st.max} คะแนน`);
+    hd.append(badge); box.append(hd);
+    if (s.dir) box.append(el("p", "dir", (PRINT && s.pdir) || s.dir));
+    if (s.pre) box.append(el("div", "pre", tok(s.pre)));
+    if (PRINT && s.bank && !s.num) box.append(el("div", "pbank", s.bank.map(b => `<span>${b}</span>`).join("")));
+
+    s.items.forEach(it => {
+      const d = el("div", "it");
+      const rec = { it, d, fields: [], btns: [], choice: null };
+      if (Array.isArray(it.a)) {
+        const q = el("div", "q", tok(it.q).replace(/\{\}/g, '<span class="slot"></span>'));
+        q.querySelectorAll(".slot").forEach((slot, k) => {
+          let f;
+          // "c": [[...], [...]] gives each blank its own short list of choices (shuffled)
+          const own = it.c && it.c[k] ? shuffle(it.c[k]) : null;
+          if (own && PRINT) {
+            f = el("span", "pchoice", "( " + own.join(" / ") + " )");
+          } else if (own) {
+            f = el("select");
+            f.append(new Option("— เลือก —", ""));
+            own.forEach(b => f.append(new Option(b, b)));
+          } else if (PRINT) {
+            f = el("span", "pblank" + (s.num ? "" : " wide"));
+          } else if (s.num) {
+            f = el("input", "num"); f.type = "text"; f.inputMode = "numeric"; f.autocomplete = "off";
+          } else {
+            // shared word bank: show at most 4 choices per blank (the answer + 3 others), new mix each time
+            const pool = it.bank || s.bank, ans = it.a[k];
+            const pick = pool.length > 4 ? shuffle([ans, ...shuffle(pool.filter(b => b !== ans)).slice(0, 3)]) : pool;
+            f = el("select");
+            f.append(new Option("— เลือก —", ""));
+            pick.forEach(b => f.append(new Option(b, b)));
+          }
+          slot.replaceWith(f); rec.fields.push(f);
+        });
+        d.append(q);
+      } else {
+        const opts = it.o || s.opts;
+        const row = el("div", s.opts && !it.o ? "inline" : "");
+        row.append(el("div", "q", tok(it.q)));
+        const wrap = el("div", "opts");
+        opts.forEach((o, k) => {
+          if (PRINT) { wrap.append(el("span", "popt", (/^[ก-ฮ]\.\s/.test(o) ? "" : "○ ") + tok(o))); return; }
+          const b = el("button", "opt", tok(o)); b.type = "button";
+          b.onclick = () => { if (st.checked) return; rec.choice = k; rec.btns.forEach((x, j) => x.classList.toggle("sel", j === k)); };
+          rec.btns.push(b); wrap.append(b);
+        });
+        row.append(wrap); d.append(row);
+      }
+      rec.fb = el("div", "fb"); d.append(rec.fb);
+      st.recs.push(rec); box.append(d);
+    });
+
+    if (PRINT) { if (st.node) st.node.replaceWith(box); else holder.append(box); st.node = box; return; }
+    const acts = el("div", "acts");
+    const bc = el("button", "btn", "ตรวจตอนนี้");
+    bc.onclick = () => { const n = blanks(i); if (n && !confirm(`ยังไม่ได้ตอบอีก ${n} ข้อ จะตรวจเลยไหม?`)) return; check(i); };
+    const br = el("button", "btn ghost", "ทำตอนนี้ใหม่"); br.onclick = () => render(i);
+    acts.append(bc, br); box.append(acts);
+    st.badge = badge; st.bc = bc;
+
+    if (st.node) st.node.replaceWith(box); else holder.append(box);
+    st.node = box;
+    update();
+  }
+
+  function blanks(i) {
+    return S[i].recs.reduce((n, r) => n + (Array.isArray(r.it.a) ? r.fields.filter(f => f.value === "").length : (r.choice == null ? 1 : 0)), 0);
+  }
+
+  function check(i) {
+    const st = S[i];
+    if (st.checked) return;
+    let score = 0;
+    st.recs.forEach(r => {
+      const it = r.it; let html = "";
+      if (Array.isArray(it.a)) {
+        const wrongs = [];
+        r.fields.forEach((f, k) => {
+          const ok = f.value !== "" && norm(f.value) === norm(it.a[k]);
+          f.classList.add(ok ? "right" : "wrong"); f.disabled = true;
+          if (ok) score++; else wrongs.push(it.a[k]);
+        });
+        html = wrongs.length ? `✗ เฉลย: ${it.a.join(" / ")}` : "✓ ถูกต้อง";
+        r.fb.className = "fb " + (wrongs.length ? "no" : "ok");
+      } else {
+        const opts = it.o || st.s.opts;
+        const ok = r.choice === it.a;
+        r.btns.forEach((b, k) => { b.disabled = true; b.classList.remove("sel"); });
+        r.btns[it.a].classList.add("right");
+        if (r.choice != null && !ok) r.btns[r.choice].classList.add("wrong");
+        if (ok) score++;
+        html = ok ? "✓ ถูกต้อง" : (r.choice == null ? "ยังไม่ได้ตอบ · " : "✗ ") + "เฉลย: " + opts[it.a].replace(/<[^>]+>/g, "");
+        r.fb.className = "fb " + (ok ? "ok" : "no");
+      }
+      if (it.e) html += `<span class="e">💡 ${it.e}</span>`;
+      r.fb.innerHTML = html;
+    });
+    st.checked = true; st.score = score;
+    st.badge.textContent = `ได้ ${score} / ${st.max} คะแนน`;
+    st.badge.className = "badge " + (score / st.max >= 0.8 ? "done" : "mid");
+    st.bc.disabled = true; st.bc.style.opacity = .5;
+    update();
+  }
+
+  function update() {
+    const done = S.filter(x => x.checked);
+    const max = S.reduce((n, x) => n + x.max, 0);
+    const got = done.reduce((n, x) => n + x.score, 0);
+    const gotMax = done.reduce((n, x) => n + x.max, 0);
+    document.getElementById("tot").textContent = done.length
+      ? `ตรวจแล้ว ${done.length}/${S.length} ตอน · ได้ ${got}/${gotMax} คะแนน`
+      : `ยังไม่ได้ตรวจ · เต็ม ${max} คะแนน`;
+    if (done.length === S.length) {
+      const p = got / max;
+      const m = p >= .9 ? "เก่งมาก! ⭐⭐⭐" : p >= .7 ? "ดีมาก! ⭐⭐" : p >= .5 ? "พอใช้ ทบทวนข้อที่ผิดอีกนิดนะ ⭐" : "ทบทวนข้อที่ผิด แล้วลองทำใหม่นะ 💪";
+      msg.textContent = `รวม ${got} / ${max} คะแนน — ${m}`;
+    } else msg.textContent = "";
+  }
+
+  if (PRINT) {
+    document.querySelector(".total").remove();
+    S.forEach((_, i) => render(i));
+    app.append(el("p", "score", `รวมคะแนน ........ / ${TOTAL} &nbsp; เก่งมาก! ⭐`));
+    return;
+  }
+  document.getElementById("checkAll").onclick = () => {
+    const n = S.reduce((t, x, i) => t + (x.checked ? 0 : blanks(i)), 0);
+    if (n && !confirm(`ยังไม่ได้ตอบอีก ${n} ข้อ จะตรวจทุกตอนเลยไหม?`)) return;
+    S.forEach((_, i) => check(i));
+  };
+  document.getElementById("resetAll").onclick = () => {
+    if (!confirm("ลบคำตอบทั้งหมดแล้วเริ่มใหม่?")) return; S.forEach((_, i) => render(i)); window.scrollTo({ top: 0, behavior: "smooth" }); };
+  S.forEach((_, i) => render(i));
+})();
+</script>
+</body>
+</html>
